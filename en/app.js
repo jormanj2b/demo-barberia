@@ -108,7 +108,9 @@
     pl.appendChild(el('li', null, [
       el('span', { class: 'name', text: s.name }),
       el('span', { class: 'price', text: eur(s.price) }),
-      el('span', { class: 'desc', text: s.desc + ' · ' + s.min + ' min' })
+      el('span', { class: 'desc', text: s.desc }),
+      el('span', { class: 'duration', text: s.min + ' min' }),
+      el('button', { type: 'button', class: 'service-book', 'data-service': s.id, text: 'Choose service ↗' })
     ]));
   });
 
@@ -132,6 +134,9 @@
     input.addEventListener('change', function () { state.barber = b.id; state.slot = null; renderSlots(); summary(); });
   });
 
+  function pickBooking(id){var input=$(id);if(!input)return;input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('reservar').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  document.querySelectorAll('[data-service]').forEach(function(b){b.addEventListener('click',function(){pickBooking('s-'+b.dataset.service);});});
+  document.querySelectorAll('[data-barber]').forEach(function(b){b.addEventListener('click',function(){pickBooking('b-'+b.dataset.barber);});});
   // Paso 3: días
   var now = nowMadrid();
   var days = [];
