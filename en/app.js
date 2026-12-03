@@ -110,7 +110,7 @@
       el('span', { class: 'price', text: eur(s.price) }),
       el('span', { class: 'desc', text: s.desc }),
       el('span', { class: 'duration', text: s.min + ' min' }),
-      el('button', { type: 'button', class: 'service-book', 'data-service': s.id, text: 'Choose service ↗' })
+      el('button', { type: 'button', class: 'service-book', 'data-service': s.id, text: 'Choose service' })
     ]));
   });
 

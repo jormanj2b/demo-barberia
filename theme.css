@@ -1,0 +1,95 @@
+/* Corte Norte — tinta, blanco y un acento naranja. Compartido por ES y EN. */
+:root {
+  --ink: #171717;
+  --green: #e9531d;
+  --green-2: #cb4517;
+  --green-deep: #111111;
+  --bone: #ffffff;
+  --bone-2: #f3f3f3;
+  --paper: #ffffff;
+  --brass: #ef5a24;
+  --brass-text: #b63e16;
+  --muted: #5f5f5f;
+  --line: #dedede;
+  --white: #ffffff;
+  --tile: none;
+}
+
+body { color: var(--ink); background: #fff; }
+:focus-visible { outline-color: var(--brass); }
+.demo-bar { color: #ededed; background: var(--green-deep); }
+.demo-bar a { color: #fff; }
+.top { background: rgba(255,255,255,.97); border-color: var(--line); }
+.logo-mark { color: #fff; background: var(--ink); box-shadow: inset 0 0 0 1px var(--brass); }
+.top nav a:not(.btn)::after { background: var(--brass); }
+
+.btn { color: #fff; background: var(--brass); border-color: var(--brass); }
+.btn:hover { color: #fff; background: var(--green-2); border-color: var(--green-2); }
+.btn-ghost { color: var(--ink); border-color: var(--ink); }
+.btn-ghost:hover { color: #fff; background: var(--ink); border-color: var(--ink); }
+.link { color: #fff; text-decoration-color: var(--brass); }
+
+.hero { color: #fff; background: var(--ink); }
+.hero-text { background: var(--ink); background-image: none; }
+.hero h1 em, .hero .kicker { color: #ff7040; }
+.hero .lead { color: #e4e4e4; }
+.hero .btn { color: #fff; background: var(--brass); border-color: var(--brass); }
+.hero .btn:hover { background: var(--green-2); border-color: var(--green-2); }
+.hero .link { color: #fff; }
+.hero-img img { filter: none; object-position: 54% 50%; }
+.hero-label, .seal { display: none !important; }
+.hero-facts { color: #dedede; border-color: #505050; }
+.hero-facts strong { color: #fff; }
+
+.craft-strip { color: var(--ink); background: #fff; border-block: 1px solid var(--line); }
+.craft-strip span + span::before { color: var(--brass); }
+.ticker { color: #fff; background: var(--ink); border-color: var(--brass); }
+.ticker-track span::after { content: "●"; color: var(--brass); font-size: .7rem; }
+
+.board, .local, .faq { color: var(--ink); background: #fff; }
+.board .sub, .local .sub, .faq .sub { color: var(--muted); }
+.kicker, .board .kicker, .local .kicker, .legal .kicker { color: var(--brass-text); }
+h1 em, .price-list .price, .barber .tag, .hours caption { color: var(--brass-text); }
+.price-list li { background: #fff; border-color: var(--line); }
+.price-list li:hover { border-color: var(--brass); }
+.price-list .price { color: var(--brass-text); }
+.service-book, .team-book { color: var(--brass-text); border-color: var(--line); }
+.service-book:hover, .team-book:hover { color: var(--green-2); }
+
+.team-section { color: #fff; background: var(--ink); }
+.team-section .kicker, .team-section .barber .tag { color: #ff7040; }
+.team-section .sub, .barber p:last-of-type { color: #d8d8d8; }
+.barber { background: #202020; border-color: #393939; }
+.barber img { filter: none; }
+.team-book { color: #ff7040; border-color: #4a4a4a; }
+.team-book:hover { color: #fff; }
+
+.booking-section { background: #f3f3f3; }
+.step { background: #fff; border-color: var(--line); }
+.step legend { color: var(--ink); }
+.n { color: #fff; background: var(--ink); }
+.choice span { border-color: var(--line); background: #fff; }
+.choice input:checked + span { border-color: var(--brass); background: #fff3ee; }
+.choice input:checked + span::after { color: #fff; background: var(--brass); }
+.day[aria-checked="true"], .slot[aria-checked="true"] { color: #fff; background: var(--brass); border-color: var(--brass); }
+.summary { background: var(--ink); }
+.summary h3 { color: #fff; border-color: #494949; }
+.summary dd[data-k="total"] { color: #ff7040; }
+.summary .btn { color: #fff; background: var(--brass); border-color: var(--brass); }
+.summary .btn:hover { background: var(--green-2); border-color: var(--green-2); }
+.confirm { background: #fff; border-color: var(--brass); }
+.confirm .kicker { color: var(--brass-text); }
+
+.local-photo { border: 0; }
+.local-photo img { filter: none; }
+.sign { color: #fff; background: var(--ink); border-color: var(--brass); }
+.hours caption { color: #ff7040; }
+.faq { background: #f3f3f3; }
+.faq details { border-color: #d7d7d7; }
+.foot { color: #e5e5e5; background: #111; }
+.foot a { color: #fff; }
+
+@media (max-width: 650px) {
+  .hero-img img { object-position: 53% 48%; }
+  .craft-strip { border-top: 1px solid var(--line); }
+}

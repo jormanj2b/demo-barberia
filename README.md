@@ -4,7 +4,7 @@ Sistema de reservas para barbería: servicios, barberos, calendario con horas li
 
 **Sitio en vivo:** https://jormanbravo.com/demo-barberia/
 
-Barbería Corte Norte es un negocio **ficticio**. Este repositorio es una pieza de portafolio de **Jorman Bravo · Desarrollo web** ([portafolio](https://jormanbravo.com/)), no el sitio de una empresa real. Las direcciones, personas, precios y testimonios son de ejemplo, y las fotos están generadas para la demo.
+Barbería Corte Norte es un negocio **ficticio**. Este repositorio es una pieza de portafolio de **Jorman Bravo · Desarrollo web** ([portafolio](https://jormanbravo.com/)), no el sitio de una empresa real. Las direcciones, personas, precios y testimonios son de ejemplo. El hero usa una fotografía de Kristina Goncharova, disponible bajo la licencia Unsplash: https://unsplash.com/photos/barber-cutting-hair-with-clippers-in-a-salon-pO49qpbotvA. Las demás fotos son imágenes de concepto para esta demo. Todas las fotografías están optimizadas en WebP y tratadas en blanco y negro para acompañar la paleta tinta, blanco y naranja.
 
 ## Qué incluye
 
