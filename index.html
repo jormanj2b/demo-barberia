@@ -190,7 +190,7 @@
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
       <!-- Logo artesanal limpio -->
-      <a href="#inicio" aria-label="Corte Norte" class="flex items-center gap-3.5 group">
+      <a href="#inicio" class="flex items-center gap-3.5 group">
         <div class="relative flex items-center gap-2">
           <!-- Poste de barbero vertical minimalista -->
           <span aria-hidden="true" class="hidden sm:flex flex-col items-center">
@@ -1709,7 +1709,7 @@
                 : 'border-line bg-cream/50 text-navy hover:border-navy/40'
             }"
           >
-            <span class="block text-[11px] uppercase tracking-wider ${selected ? 'text-terracotta font-semibold' : 'text-muted'}">
+            <span class="block text-[11px] uppercase tracking-wider ${selected ? 'font-semibold' : 'text-muted'}"${selected ? ' style="color:#F29A72"' : ''}>
               ${d.dayName[lang]}
             </span>
             <span class="block font-display font-extrabold text-2xl leading-tight mt-0.5">
