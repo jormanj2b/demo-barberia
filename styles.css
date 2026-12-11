@@ -84,8 +84,7 @@ button { cursor: pointer; }
 .hero .button-outline:hover { color: var(--bg-dark-charcoal); }
 .hero .button { padding-inline: 16px; }
 .photo { position: relative; overflow: hidden; isolation: isolate; background: var(--bg-walnut); }
-.photo img { height: 100%; object-fit: cover; filter: contrast(1.04) saturate(.92) sepia(.08); }
-.photo::after { position: absolute; inset: 0; background: linear-gradient(rgb(47 30 19 / 8%), rgb(47 30 19 / 8%)), radial-gradient(ellipse at center, transparent 55%, rgb(47 30 19 / 13%)); pointer-events: none; content: ""; }
+.photo img { height: 100%; object-fit: cover; filter: contrast(1.02) saturate(.96); }
 .hero-image img { position: absolute; inset: 0; object-position: 54% center; }
 
 .section { padding-block: clamp(45px, 6vw, 83px); }
@@ -114,7 +113,7 @@ button { cursor: pointer; }
 .barber-grid { width: min(100%, 1015px); margin-inline: auto; }
 .barber-card { min-width: 0; overflow: hidden; padding: 11px; border: 1px solid rgb(214 184 120 / 45%); border-radius: 13px; background: color-mix(in srgb, var(--bg-walnut) 89%, black); }
 .portrait { aspect-ratio: 3 / 4; border: 1px solid rgb(214 184 120 / 45%); border-radius: 8px; }
-.portrait img { object-position: center top; filter: contrast(1.04) saturate(.92) sepia(.24); }
+.portrait img { object-position: center top; }
 .barber-card h3 { margin-top: 11px; font-size: clamp(1.6rem, 2.7vw, 2.25rem); }
 .barber-card p { color: var(--text-inverse); opacity: .77; font-size: .78rem; }
 .text-button { min-height: 32px; padding: 0; border: 0; color: var(--border-brass); background: transparent; font-size: .77rem; text-decoration: underline; text-underline-offset: 4px; }
@@ -126,7 +125,7 @@ button { cursor: pointer; }
 .craft { padding-block: clamp(40px, 5vw, 75px); border-top: 1px solid var(--border-brass); background: #f1e7d8; }
 .craft-inner { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: clamp(22px, 5.7vw, 78px); }
 .craft-image { aspect-ratio: 4 / 3; border: 1px solid var(--border-brass); border-radius: 13px; }
-.craft-image img { filter: grayscale(100%) contrast(1.12) sepia(.14); object-position: center 41%; }
+.craft-image img { object-position: center 41%; }
 .craft-copy .eyebrow { color: var(--accent-burgundy); margin-bottom: 11px; }
 .craft-copy > p:last-child { margin-top: 12px; color: var(--text-secondary); }
 .site-footer { padding-block: 37px 46px; background: var(--bg-dark-charcoal); color: var(--text-inverse); }

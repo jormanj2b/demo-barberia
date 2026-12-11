@@ -10,9 +10,9 @@ const services = [
 ];
 const barbers = [
   { id: 'cualquiera' },
-  { id: 'andres', photo: 'barbero-1-800.webp' },
-  { id: 'leo', photo: 'barbero-2-800.webp' },
-  { id: 'nuria', photo: 'barbero-3-800.webp' },
+  { id: 'andres', photo: 'barbero-1-800.webp?v=natural' },
+  { id: 'leo', photo: 'barbero-2-800.webp?v=natural' },
+  { id: 'nuria', photo: 'barbero-3-800.webp?v=natural' },
 ];
 const zone = 'America/New_York';
 const validLang = (value) => value === 'es' || value === 'en';
@@ -129,25 +129,49 @@ function writeTranslations() {
   }
 }
 
-function applyBarberLanguage(next, persist = true) {
-  if (!validLang(next)) return;
-  lang = next;
-  copy = barberI18n[lang];
+function renderPageLanguage(locale, focusFilter = false) {
+  lang = locale;
+  copy = barberI18n[locale];
   document.documentElement.lang = lang;
+  writeTranslations();
+  $('header-turn').textContent = copy.nav.turn(booking.turn);
+  renderFilters(focusFilter);
+  renderServices();
+  renderBarbers();
+}
+
+// Use the Spanish page's measured section sizes at this viewport, so shorter
+// translations leave the existing photo frames and sections in place.
+const stableBlocks = '.header-inner, .hero-copy, .section-heading, .service-toolbar, .service-card, .barber-card, .reserve-section, .craft, .site-footer';
+function renderPage(next, focusFilter = false) {
+  const heroCopy = document.querySelector('.hero-copy');
+  heroCopy.style.removeProperty('min-inline-size');
+  for (const block of document.querySelectorAll(stableBlocks)) block.style.removeProperty('min-block-size');
+  if (next === 'es') return renderPageLanguage('es', focusFilter);
+
+  renderPageLanguage('es');
+  const heroWidth = heroCopy.getBoundingClientRect().width;
+  const sizes = Array.from(document.querySelectorAll(stableBlocks), (block) => block.getBoundingClientRect().height);
+  renderPageLanguage('en', focusFilter);
+  heroCopy.style.minInlineSize = `${heroWidth}px`;
+  document.querySelectorAll(stableBlocks).forEach((block, index) => {
+    block.style.minBlockSize = `${sizes[index]}px`;
+  });
+}
+
+function applyBarberLanguage(next, replaceUrl = true) {
+  if (!validLang(next)) return;
+  renderPage(next);
   document.title = copy.meta.title;
   document.querySelector('meta[name="description"]').content = copy.meta.description;
   $('privacy-link').href = isSpanish() ? 'privacidad.html' : 'en/privacy.html';
   $('cookies-link').href = isSpanish() ? 'cookies.html' : 'en/cookies.html';
-  if (persist) {
-    try { localStorage.setItem('barber_lang', lang); } catch {}
+  try { localStorage.setItem('barber_lang', lang); } catch {}
+  if (replaceUrl) {
     const url = new URL(location.href);
     url.searchParams.set('lang', lang);
     history.replaceState(history.state, '', url);
   }
-  writeTranslations();
-  renderFilters();
-  renderServices();
-  renderBarbers();
   renderBooking();
 }
 
@@ -158,12 +182,11 @@ function renderFilters(focus = false) {
     option.setAttribute('aria-controls', 'price-list');
     option.addEventListener('click', () => {
       filter = id;
-      renderFilters(true);
-      renderServices();
+      renderPage(lang, true);
     });
     return option;
   }));
-  if (focus) $('filters').querySelector('[aria-pressed="true"]').focus();
+  if (focus) $('filters').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
 }
 
 function renderServices() {
@@ -424,6 +447,20 @@ $('new-booking').addEventListener('click', () => {
 });
 booking.day = nextDays()[0];
 applyBarberLanguage(initialLanguage(), false);
+let layoutFrame;
+let layoutWidth = document.documentElement.clientWidth;
+window.addEventListener('resize', () => {
+  const width = document.documentElement.clientWidth;
+  if (width === layoutWidth) return;
+  layoutWidth = width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(() => {
+    if (!isSpanish()) renderPage(lang);
+  });
+});
+document.fonts.ready.then(() => {
+  if (!isSpanish()) renderPage(lang);
+});
 if (location.hash === '#reservar') openBooking();
 window.addEventListener('hashchange', () => {
   if (location.hash === '#reservar') openBooking();
