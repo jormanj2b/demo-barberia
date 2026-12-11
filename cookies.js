@@ -21,7 +21,7 @@
       locked: ' (siempre activas)',
       cats: [
         { id: 'necesarias', name: 'Necesarias', desc: 'Hacen que el sitio funcione: guardan tu elección de cookies y, si existen, el carrito o el pedido en tu navegador. Siempre activas.', locked: true },
-        { id: 'analitica', name: 'Analítica', desc: ds.analitica || 'Medirían visitas de forma agregada para mejorar el sitio. Ahora mismo no usamos ninguna herramienta de analítica.' },
+        { id: 'analitica', name: 'Analítica', desc: 'Google Analytics 4 (mediante Google Tag Manager) mide visitas y Microsoft Clarity registra interacciones enmascaradas y mapas de calor. Solo se activan si lo aceptas y pueden usar cookies opcionales de sesión.' },
         { id: 'marketing', name: ds.marketingName || 'Marketing', desc: ds.marketing || 'Contenido de terceros o publicidad que puede usar cookies propias. Ahora mismo no usamos ninguna.' }
       ]
     },
@@ -33,7 +33,7 @@
       locked: ' (always on)',
       cats: [
         { id: 'necesarias', name: 'Essential', desc: 'Keep the site working: they store your cookie choice and, where there is one, your cart or order in this browser. Always on.', locked: true },
-        { id: 'analitica', name: 'Analytics', desc: ds.analytics || 'Would cover analytics tools that need cookies. Right now we don\'t use any analytics tool that sets cookies.' },
+        { id: 'analitica', name: 'Analytics', desc: 'Google Analytics 4 (through Google Tag Manager) measures visits and Microsoft Clarity records masked interactions and heatmaps. They only run if you accept them and may set optional session cookies.' },
         { id: 'marketing', name: ds.marketingName || 'Marketing', desc: ds.marketingEn || 'Third-party content or ads that may set their own cookies. We don\'t use any right now.' }
       ]
     }
