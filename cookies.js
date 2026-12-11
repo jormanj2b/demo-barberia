@@ -12,11 +12,37 @@
   var VERSION = 1, MAX_AGE = 365 * 24 * 3600e3; // se vuelve a preguntar a los 12 meses
   var POLICY = ds.policy || base + 'cookies.html';
   var OWNER = ds.owner || document.title.split(/[·|]/).pop().trim();
-  var CATS = [
-    { id: 'necesarias', name: 'Necesarias', desc: 'Hacen que el sitio funcione: guardan tu elección de cookies y, si existen, el carrito o el pedido en tu navegador. Siempre activas.', locked: true },
-    { id: 'analitica', name: 'Analítica', desc: ds.analitica || 'Medirían visitas de forma agregada para mejorar el sitio. Ahora mismo no usamos ninguna herramienta de analítica.' },
-    { id: 'marketing', name: ds.marketingName || 'Marketing', desc: ds.marketing || 'Contenido de terceros o publicidad que puede usar cookies propias. Ahora mismo no usamos ninguna.' }
-  ];
+  var LANGS = {
+    es: {
+      bannerLabel: 'Aviso de cookies', accept: 'Aceptar todas', reject: 'Rechazar todas', config: 'Configurar', save: 'Guardar mi selección', close: 'Cerrar sin cambiar',
+      policyLink: 'política de cookies', viewPolicy: 'Ver la política de cookies', prefsLink: 'Preferencias de cookies', policyFooter: 'Política de cookies',
+      bannerTitle: 'Cookies. ', bannerText: 'Solo lo necesario para que el sitio funcione. Lo opcional solo si lo aceptas. ',
+      dlgTitle: 'Preferencias de cookies', dlgText: 'Elige qué permites. Las necesarias no se pueden desactivar porque sin ellas el sitio no funciona. Tu elección se guarda en este navegador con la fecha, durante 12 meses.',
+      locked: ' (siempre activas)',
+      cats: [
+        { id: 'necesarias', name: 'Necesarias', desc: 'Hacen que el sitio funcione: guardan tu elección de cookies y, si existen, el carrito o el pedido en tu navegador. Siempre activas.', locked: true },
+        { id: 'analitica', name: 'Analítica', desc: ds.analitica || 'Medirían visitas de forma agregada para mejorar el sitio. Ahora mismo no usamos ninguna herramienta de analítica.' },
+        { id: 'marketing', name: ds.marketingName || 'Marketing', desc: ds.marketing || 'Contenido de terceros o publicidad que puede usar cookies propias. Ahora mismo no usamos ninguna.' }
+      ]
+    },
+    en: {
+      bannerLabel: 'Cookie notice', accept: 'Accept all', reject: 'Reject all', config: 'Settings', save: 'Save my choice', close: 'Close without changes',
+      policyLink: 'cookie policy', viewPolicy: 'Read the cookie policy', prefsLink: 'Cookie preferences', policyFooter: 'Cookie policy',
+      bannerTitle: 'Cookies. ', bannerText: 'Only what the site needs to work. Optional ones load only if you accept. ',
+      dlgTitle: 'Cookie preferences', dlgText: 'Choose what you allow. Essential cookies can\'t be turned off because the site needs them. Your choice is saved in this browser with the date, for 12 months.',
+      locked: ' (always on)',
+      cats: [
+        { id: 'necesarias', name: 'Essential', desc: 'Keep the site working: they store your cookie choice and, where there is one, your cart or order in this browser. Always on.', locked: true },
+        { id: 'analitica', name: 'Analytics', desc: ds.analytics || 'Would cover analytics tools that need cookies. Right now we don\'t use any analytics tool that sets cookies.' },
+        { id: 'marketing', name: ds.marketingName || 'Marketing', desc: ds.marketingEn || 'Third-party content or ads that may set their own cookies. We don\'t use any right now.' }
+      ]
+    }
+  };
+  var LANG = document.documentElement.lang && document.documentElement.lang.toLowerCase().indexOf('en') === 0 ? 'en' : 'es';
+  function T() { return LANGS[LANG]; }
+  function policyHref() { return LANG === 'en' && ds.policyEn ? ds.policyEn : POLICY; }
+  var CATS = T().cats;
+
   var listeners = [], banner = null, dlg = null, lastFocus = null;
   if (ds.accent) document.documentElement.style.setProperty('--ck-accent', ds.accent);
 
@@ -52,18 +78,18 @@
     return n;
   }
   function buttons(onConfig) {
-    var acc = h('button', { type: 'button', 'class': 'ck-btn', text: 'Aceptar todas' });
-    var rej = h('button', { type: 'button', 'class': 'ck-btn', text: 'Rechazar todas' });
+    var acc = h('button', { type: 'button', 'class': 'ck-btn', text: T().accept });
+    var rej = h('button', { type: 'button', 'class': 'ck-btn', text: T().reject });
     acc.addEventListener('click', function () { write({ analitica: true, marketing: true }); close(); });
     rej.addEventListener('click', function () { write({ analitica: false, marketing: false }); close(); });
     var kids = [acc, rej];
-    if (onConfig) { var cfg = h('button', { type: 'button', 'class': 'ck-btn', text: 'Configurar' }); cfg.addEventListener('click', onConfig); kids.push(cfg); }
+    if (onConfig) { var cfg = h('button', { type: 'button', 'class': 'ck-btn', text: T().config }); cfg.addEventListener('click', onConfig); kids.push(cfg); }
     return h('div', { 'class': 'ck-actions' }, kids);
   }
   function buildBanner() {
-    var policy = h('a', { href: POLICY, text: 'política de cookies' });
-    banner = h('section', { 'class': 'ck-banner', role: 'region', 'aria-label': 'Aviso de cookies', id: 'ck-banner' }, [
-      h('p', { 'class': 'ck-text' }, [h('strong', { text: 'Cookies. ' }), OWNER + ' solo usa lo necesario para que el sitio funcione. Lo opcional (analítica y marketing) se activa únicamente si lo aceptas. Puedes cambiarlo cuando quieras. Más en la ', policy, '.']),
+    var policy = h('a', { href: policyHref(), text: T().policyLink });
+    banner = h('section', { 'class': 'ck-banner', role: 'region', 'aria-label': T().bannerLabel, id: 'ck-banner' }, [
+      h('p', { 'class': 'ck-text' }, [h('strong', { text: T().bannerTitle }), T().bannerText, policy, '.']),
       buttons(function () { openConfig(); })
     ]);
     banner.hidden = true;
@@ -71,25 +97,25 @@
   }
   function buildDialog() {
     var c = read() || { analitica: false, marketing: false };
-    var title = h('h2', { id: 'ck-title', text: 'Preferencias de cookies' });
+    var title = h('h2', { id: 'ck-title', text: T().dlgTitle });
     var list = h('div', { 'class': 'ck-cats' });
     CATS.forEach(function (cat) {
       var id = 'ck-' + cat.id;
       var input = h('input', { type: 'checkbox', id: id, role: 'switch', 'aria-describedby': id + '-d' });
       input.checked = cat.locked ? true : !!c[cat.id]; if (cat.locked) input.disabled = true;
       list.appendChild(h('div', { 'class': 'ck-cat' }, [
-        h('div', { 'class': 'ck-cat-head' }, [h('label', { 'for': id, text: cat.name + (cat.locked ? ' (siempre activas)' : '') }), input]),
+        h('div', { 'class': 'ck-cat-head' }, [h('label', { 'for': id, text: cat.name + (cat.locked ? T().locked : '') }), input]),
         h('p', { id: id + '-d', text: cat.desc })
       ]));
     });
-    var save = h('button', { type: 'button', 'class': 'ck-btn', text: 'Guardar mi selección' });
+    var save = h('button', { type: 'button', 'class': 'ck-btn', text: T().save });
     save.addEventListener('click', function () { write({ analitica: dlg.querySelector('#ck-analitica').checked, marketing: dlg.querySelector('#ck-marketing').checked }); close(); });
-    var x = h('button', { type: 'button', 'class': 'ck-x', 'aria-label': 'Cerrar sin cambiar', text: '×' });
+    var x = h('button', { type: 'button', 'class': 'ck-x', 'aria-label': T().close, text: '×' });
     x.addEventListener('click', function () { dlg.close(); });
     var acts = buttons(null); acts.appendChild(save);
     dlg = h('dialog', { 'class': 'ck-dialog', 'aria-labelledby': 'ck-title' }, [x, title,
-      h('p', { text: 'Elige qué permites. Las necesarias no se pueden desactivar porque sin ellas el sitio no funciona. Tu elección se guarda en este navegador con la fecha, durante 12 meses.' }),
-      list, acts, h('p', { 'class': 'ck-small' }, [h('a', { href: POLICY, text: 'Ver la política de cookies' })])]);
+      h('p', { text: T().dlgText }),
+      list, acts, h('p', { 'class': 'ck-small' }, [h('a', { href: policyHref(), text: T().viewPolicy })])]);
     dlg.addEventListener('close', function () { if (!read()) showBanner(); if (lastFocus && lastFocus.focus) lastFocus.focus(); });
     document.body.appendChild(dlg);
   }
@@ -111,8 +137,8 @@
     if (!document.querySelector('[data-cookie-prefs]')) {
       var foot = document.querySelector('footer') || document.querySelector('main');
       if (foot) {
-        var p = h('p', { 'class': 'ck-foot' }, [h('button', { type: 'button', 'class': 'ck-link', 'data-cookie-prefs': '', text: 'Preferencias de cookies' })]);
-        if (!document.querySelector('a[href$="cookies.html"]')) { p.appendChild(document.createTextNode(' · ')); p.appendChild(h('a', { href: POLICY, text: 'Política de cookies' })); }
+        var p = h('p', { 'class': 'ck-foot' }, [h('button', { type: 'button', 'class': 'ck-link', 'data-cookie-prefs': '', text: T().prefsLink })]);
+        if (!document.querySelector('a[href$="cookies.html"]')) { p.appendChild(document.createTextNode(' · ')); p.appendChild(h('a', { href: policyHref(), text: T().policyFooter })); }
         foot.appendChild(p);
       }
     }
@@ -122,8 +148,25 @@
     });
   }
 
+  function setLanguage(lang) {
+    lang = lang === 'en' ? 'en' : 'es';
+    if (lang === LANG) return;
+    LANG = lang;
+    CATS = T().cats;
+    var wasOpen = dlg && dlg.open;
+    if (banner) { var wasHidden = banner.hidden; banner.remove(); banner = null; buildBanner(); banner.hidden = wasHidden; }
+    if (dlg) { dlg.remove(); dlg = null; if (wasOpen) openConfig(); }
+    var link = document.querySelector('[data-cookie-prefs]');
+    if (link && link.classList.contains('ck-link')) {
+      link.textContent = T().prefsLink;
+      var a = link.parentNode.querySelector('a[href$="cookies.html"]');
+      if (a) { a.textContent = T().policyFooter; a.href = policyHref(); }
+    }
+  }
+
   window.CookieConsent = {
     get: read,
+    setLanguage: setLanguage,
     open: openConfig,
     set: function (choice) { var c = read() || {}; return write({ analitica: 'analitica' in choice ? choice.analitica : c.analitica, marketing: 'marketing' in choice ? choice.marketing : c.marketing }); },
     onChange: function (fn) { listeners.push(fn); var c = read(); if (c) fn(c); }

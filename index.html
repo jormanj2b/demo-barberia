@@ -7,38 +7,45 @@
   <meta name="description" content="Corte, degradado, barba y afeitado con navaja en Ruzafa. Elige servicio, barbero y hora, y recibe la confirmación al momento. Demo de portafolio." />
   <meta name="theme-color" content="#19212E" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Big Shoulders Display & Work Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: '#19212E',
-            'navy-light': '#243042',
-            slatebrand: '#35445A',
-            terracotta: '#D94E1F',
-            'terracotta-dark': '#B83D14',
-            cream: '#F8F6F2',
-            'cream-dark': '#EDE9E0',
-            ink: '#161B22',
-            muted: '#5A6270',
-            line: '#DDD7CC',
-          },
-          fontFamily: {
-            display: ['"Big Shoulders Display"', 'sans-serif'],
-            sans: ['"Work Sans"', 'sans-serif'],
-          },
-        },
-      },
-    };
+  <link rel="canonical" href="https://jormanbravo.com/demo-barberia/" />
+  <link rel="alternate" hreflang="es" href="https://jormanbravo.com/demo-barberia/" />
+  <link rel="alternate" hreflang="en" href="https://jormanbravo.com/demo-barberia/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://jormanbravo.com/demo-barberia/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Barbería Corte Norte" />
+  <meta property="og:title" content="Barbería Corte Norte · Reserva tu cita en Ruzafa, Valencia" />
+  <meta property="og:description" content="Corte, degradado, barba y afeitado con navaja en Ruzafa. Elige servicio, barbero y hora, y recibe la confirmación al momento. Demo de portafolio." />
+  <meta property="og:url" content="https://jormanbravo.com/demo-barberia/" />
+  <meta property="og:image" content="https://jormanbravo.com/demo-barberia/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Barbería Corte Norte · Reserva tu cita en Ruzafa, Valencia" />
+  <meta name="twitter:description" content="Corte, degradado, barba y afeitado con navaja en Ruzafa. Demo de portafolio." />
+  <meta name="twitter:image" content="https://jormanbravo.com/demo-barberia/img/og.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Barbería Corte Norte",
+    "description": "Demo de portafolio: barbería ficticia en Ruzafa, Valencia, con reserva online.",
+    "url": "https://jormanbravo.com/demo-barberia/",
+    "image": "https://jormanbravo.com/demo-barberia/img/og.jpg",
+    "address": { "@type": "PostalAddress", "streetAddress": "Calle de ejemplo, 00", "postalCode": "46006", "addressLocality": "Valencia", "addressCountry": "ES" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" }
+    ]
+  }
   </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/big-shoulders-display-normal-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="img/hero-1000.webp" imagesrcset="img/hero-600.webp 600w, img/hero-1000.webp 1000w, img/hero-1600.webp 1600w" imagesizes="(min-width:1024px) 58vw, 100vw" fetchpriority="high" />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="stylesheet" href="cookies.css" />
 
   <style>
     body {
@@ -48,11 +55,40 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Tira artesanal sutil */
-    .craft-strip-divider > span + span::before {
-      content: '•';
-      margin-right: 1.5rem;
-      color: #D94E1F;
+    /* Textura sutil editorial sobre fondos oscuros */
+    .navy-grain {
+      background-color: #19212E;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(217, 78, 31, 0.08) 0%, transparent 48%),
+        radial-gradient(circle at 85% 80%, rgba(200, 155, 84, 0.07) 0%, transparent 45%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 6px
+        );
+    }
+
+    /* Poste de barbero clásico sutil */
+    @keyframes barberScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 28px; }
+    }
+    .barber-pole-core {
+      background: repeating-linear-gradient(
+        -35deg,
+        #D94E1F 0px,
+        #D94E1F 6px,
+        #F8F6F2 6px,
+        #F8F6F2 12px,
+        #243042 12px,
+        #243042 18px,
+        #F8F6F2 18px,
+        #F8F6F2 24px
+      );
+      background-size: 100% 28px;
+      animation: barberScroll 2.8s linear infinite;
     }
 
     /* Detalles desplegables FAQ */
@@ -66,7 +102,7 @@
       transform: rotate(45deg);
     }
 
-    /* Animación suave para mensajes */
+    /* Animación suave para confirmaciones */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
@@ -80,6 +116,18 @@
     .animate-fade-up {
       animation: fadeSlideUp 0.25s ease-out forwards;
     }
+
+
+    /* Transición suave de los nodos del ritual al scrollear */
+    .ritual-node {
+      transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .ritual-node.is-active {
+      border-color: #D94E1F;
+      background-color: rgba(217, 78, 31, 0.16);
+      box-shadow: 0 0 0 4px rgba(217, 78, 31, 0.14);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body class="north-site selection:bg-terracotta selection:text-white">
@@ -87,158 +135,230 @@
   <!-- Enlace de accesibilidad -->
   <a
     href="#reservar"
+    data-i18n="skip_link"
     class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-terracotta focus:text-white focus:font-semibold focus:text-xs"
   >
     Saltar a la reserva
   </a>
 
   <!-- =========================================================
-       BARRA SUPERIOR DE DEMO DE PORTAFOLIO (Jorman Bravo)
+       BARRA SUPERIOR DE DEMO DE PORTAFOLIO + SELECTOR ES / EN
        ========================================================= -->
   <div class="bg-navy text-white/85 text-xs border-b border-white/10 px-4 sm:px-8 py-2">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <p class="leading-snug">
-        Proyecto de demostración: negocio ficticio. Diseño y desarrollo de
+        <span data-i18n="demo_banner_prefix">Proyecto de demostración: negocio ficticio. Diseño y desarrollo de</span>
         <a
           href="https://jormanbravo.com/"
           target="_blank"
           rel="noopener"
-          class="text-white font-semibold underline decoration-terracotta underline-offset-4 hover:text-terracotta transition-colors"
+          class="text-white font-semibold underline decoration-terracotta underline-offset-4 hover:text-terracotta transition-colors ml-1"
         >
-          Jorman Bravo · Desarrollo web
+          <span data-i18n="demo_banner_author">Jorman Bravo · Desarrollo web</span>
         </a>
       </p>
-      <button
-        type="button"
-        onclick="showToast('Versión en español activa. En el proyecto completo enlaza a /en/')"
-        class="px-2.5 py-0.5 rounded border border-white/20 text-[11px] font-medium text-white/90 hover:border-terracotta hover:text-white transition-colors cursor-pointer"
-        lang="en"
+
+      <!-- Selector bilingüe ES / EN -->
+      <div
+        role="group"
+        aria-label="Seleccionar idioma / Select language"
+        class="inline-flex items-center rounded-md bg-white/10 p-0.5 border border-white/15"
       >
-        English
-      </button>
+        <button
+          type="button"
+          id="lang-btn-es"
+          onclick="setLanguage('es')"
+          class="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase transition-all cursor-pointer bg-terracotta text-white"
+        >
+          ES
+        </button>
+        <button
+          type="button"
+          id="lang-btn-en"
+          onclick="setLanguage('en')"
+          class="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase transition-all cursor-pointer text-white/75 hover:text-white"
+        >
+          EN
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- =========================================================
-       HEADER STICKY CON MONOGRAMA CN Y NAVEGACIÓN REFINADA
+       HEADER STICKY CON MONOGRAMA CN + DETALLE DE BARBERÍA
        ========================================================= -->
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#inicio" aria-label="Corte Norte, inicio" class="flex items-center gap-3.5 group">
-        <span
-          aria-hidden="true"
-          class="w-11 h-11 rounded-full border-2 border-navy bg-white flex items-center justify-center font-display font-extrabold text-xl tracking-tight text-navy transition-transform duration-200 group-hover:scale-105"
-        >
-          CN
-        </span>
+      <!-- Logo artesanal limpio -->
+      <a href="#inicio" aria-label="Corte Norte" class="flex items-center gap-3.5 group">
+        <div class="relative flex items-center gap-2">
+          <!-- Poste de barbero vertical minimalista -->
+          <span aria-hidden="true" class="hidden sm:flex flex-col items-center">
+            <span class="w-2.5 h-1 rounded-t-full bg-navy"></span>
+            <span class="w-2 h-8 barber-pole-core border-x border-navy/30"></span>
+            <span class="w-2.5 h-1 rounded-b-full bg-navy"></span>
+          </span>
+          <!-- Monograma CN con doble aro en latón -->
+          <span
+            aria-hidden="true"
+            class="w-11 h-11 rounded-full border-2 border-navy bg-white ring-1 ring-brass/50 ring-offset-2 ring-offset-cream flex items-center justify-center font-display font-extrabold text-xl tracking-tight text-navy transition-transform duration-200 group-hover:scale-105"
+          >
+            CN
+          </span>
+        </div>
+
         <span class="h-8 w-[1.5px] bg-terracotta/80"></span>
         <span class="flex flex-col">
-          <span class="font-display font-extrabold uppercase text-2xl leading-none tracking-wide text-navy">
+          <span class="font-display font-extrabold uppercase text-2xl leading-none tracking-wide text-navy whitespace-nowrap">
             Corte Norte
           </span>
-          <small class="font-sans font-semibold text-[10px] tracking-[0.24em] text-muted uppercase mt-1">
-            BARBERÍA DE AUTOR
+          <small data-i18n="brand_tagline" class="hidden sm:block font-sans font-semibold text-[10px] tracking-[0.24em] text-muted uppercase mt-1">
+            BARBERÍA DE AUTOR · EST. RUZAFA
           </small>
         </span>
       </a>
 
       <!-- Navegación principal -->
-      <nav aria-label="Principal" class="flex items-center gap-5 sm:gap-8">
-        <a href="#servicios" class="hidden md:inline-block text-sm font-medium text-navy/85 hover:text-terracotta transition-colors">
+      <nav aria-label="Principal" class="flex items-center gap-4 sm:gap-7">
+        <a href="#servicios" data-i18n="nav_services" class="hidden md:inline-block text-sm font-medium text-navy/85 hover:text-terracotta transition-colors">
           Servicios
         </a>
-        <a href="#equipo" class="hidden md:inline-block text-sm font-medium text-navy/85 hover:text-terracotta transition-colors">
+        <a href="#ritual" data-i18n="nav_ritual" class="hidden lg:inline-block text-sm font-medium text-navy/85 hover:text-terracotta transition-colors">
+          El Ritual
+        </a>
+        <a href="#equipo" data-i18n="nav_team" class="hidden md:inline-block text-sm font-medium text-navy/85 hover:text-terracotta transition-colors">
           Equipo
         </a>
-        <a href="#local" class="hidden md:inline-block text-sm font-medium text-navy/85 hover:text-terracotta transition-colors">
+        <a href="#local" data-i18n="nav_location" class="hidden md:inline-block text-sm font-medium text-navy/85 hover:text-terracotta transition-colors">
           Ubicación
         </a>
-        <!-- CTA secundario outline para mantener jerarquía con el Hero -->
+
+        <!-- Toggle rápido ES/EN en el header -->
+        <button
+          type="button"
+          id="header-lang-toggle"
+          onclick="toggleLanguage()"
+          aria-label="Switch language"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line bg-white text-[11px] font-bold uppercase tracking-wider text-navy hover:border-terracotta transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="header-lang-label">EN</span>
+        </button>
+
+        <!-- CTA secundario outline -->
         <a
           href="#reservar"
+          data-i18n="nav_book"
           class="px-5 py-2.5 rounded-lg border border-navy text-navy hover:bg-navy hover:text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200"
         >
           Reservar
         </a>
       </nav>
     </div>
+
+    <!-- Barra fina de progreso global vinculada al scroll -->
+    <div aria-hidden="true" class="w-full h-[2px] bg-line/60 overflow-hidden">
+      <div
+        id="scroll-progress-bar"
+        class="h-full w-0 bg-gradient-to-r from-terracotta to-brass transition-[width] duration-75 ease-out"
+      ></div>
+    </div>
   </header>
 
   <main id="inicio">
 
     <!-- =========================================================
-         HERO SPLIT EDITORIAL (Encaje equilibrado above the fold)
+         HERO SPLIT EDITORIAL CON FOTOGRAFÍA DOCUMENTAL CALLEJERA
          ========================================================= -->
-    <section class="relative bg-navy text-white overflow-hidden">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[520px] lg:h-[550px]">
-        
+    <section class="relative navy-grain text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[540px] lg:h-[580px]">
+
         <!-- Texto Editorial Izquierda -->
-        <div class="lg:col-span-5 px-6 sm:px-10 lg:px-12 py-10 lg:py-12 flex flex-col justify-between bg-navy relative z-10">
+        <div class="lg:col-span-5 px-6 sm:px-10 lg:px-12 py-10 lg:py-12 flex flex-col justify-between relative z-10">
           <div>
             <p class="inline-flex items-center gap-2.5 text-terracotta font-semibold text-xs tracking-[0.22em] uppercase mb-3">
               <span class="w-6 h-[2px] bg-terracotta" aria-hidden="true"></span>
-              RUZAFA · VALENCIA
+              <span data-i18n="hero_kicker">RUZAFA · VALENCIA</span>
             </p>
 
             <h1 class="font-display font-extrabold uppercase text-6xl sm:text-7xl xl:text-[74px] leading-[0.9] tracking-tight">
-              <span class="block text-white">BUEN CORTE.</span>
-              <em class="block not-italic text-terracotta mt-1">MEJOR ACTITUD.</em>
+              <span data-i18n="hero_title_1" class="block text-white">BUEN CORTE.</span>
+              <em data-i18n="hero_title_2" class="block not-italic text-terracotta mt-1">MEJOR ACTITUD.</em>
             </h1>
 
-            <p class="text-white/85 text-base leading-relaxed mt-5 max-w-md">
+            <p data-i18n="hero_subtitle" class="text-white/85 text-base leading-relaxed mt-5 max-w-md">
               El oficio de siempre, con una mirada actual. Cortes precisos, barbas bien cuidadas y tiempo reservado para ti.
             </p>
 
-            <!-- Jerarquía clara: Botón primario terracota + enlace limpio -->
+            <!-- Botón primario terracota + enlace secundario -->
             <div class="mt-7 flex flex-wrap items-center gap-5">
               <a
                 href="#reservar"
                 class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.15em] shadow-lg shadow-terracotta/25 transition-all duration-200"
               >
-                <span>Reservar cita</span>
+                <span data-i18n="hero_cta_primary">Reservar cita</span>
                 <span aria-hidden="true">↗</span>
               </a>
               <a
                 href="#servicios"
                 class="group inline-flex items-center gap-1.5 text-sm font-medium text-white/90 hover:text-terracotta transition-colors py-2"
               >
-                <span>Explorar servicios</span>
+                <span data-i18n="hero_cta_secondary">Explorar servicios</span>
                 <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
               </a>
             </div>
           </div>
 
-          <!-- Horarios clave -->
-          <ul class="pt-5 mt-8 lg:mt-0 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/80">
-            <li class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-              <strong class="text-white font-semibold">Mar–Vie</strong> 10:00–20:00
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-              <strong class="text-white font-semibold">Sáb</strong> 9:00–15:00
-            </li>
-          </ul>
+          <!-- Horarios clave + detalle artesanal -->
+          <div class="pt-5 mt-8 lg:mt-0 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs text-white/80">
+            <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                <strong data-i18n="hero_days_week" class="text-white font-semibold">Mar–Vie</strong> 10:00–20:00
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                <strong data-i18n="hero_days_sat" class="text-white font-semibold">Sáb</strong> 9:00–15:00
+              </li>
+            </ul>
+            <span class="inline-flex items-center gap-1.5 text-brass/90 font-medium tracking-wider uppercase text-[10px]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                <line x1="8.12" y1="8.12" x2="12" y2="12" />
+              </svg>
+              <span data-i18n="hero_craft_tag">Tijera & Navaja</span>
+            </span>
+          </div>
         </div>
 
-        <!-- Imagen Derecha -->
-        <div class="lg:col-span-7 relative min-h-[320px] lg:h-full bg-navy-light overflow-hidden">
+        <!-- Imagen Derecha: Vista callejera a través del escaparate -->
+        <div class="lg:col-span-7 relative min-h-[340px] lg:h-full bg-navy-light overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=85"
-            alt="Barbero perfilando la barba de un cliente"
-            onerror="this.src='https://placehold.co/1200x800/243042/F8F6F2?text=CORTE+NORTE+RUZAFA'"
-            class="w-full h-full object-cover object-center brightness-95"
+            src="img/hero-1000.webp"
+            srcset="img/hero-600.webp 600w, img/hero-1000.webp 1000w, img/hero-1600.webp 1600w"
+            sizes="(min-width:1024px) 58vw, 100vw"
+            width="1600" height="1067"
+            fetchpriority="high"
+            data-alt-key="hero_alt"
+            alt="Interior de la barbería Corte Norte con tres barberos trabajando bajo lámparas de bombilla, con un poste de barbero y capas negras"
+            class="w-full h-full object-cover object-center"
           />
           <div class="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-navy to-transparent"></div>
-          
-          <!-- Etiqueta lateral tipo sello -->
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent"></div>
+
+          <!-- Etiqueta discreta inferior -->
           <div
             aria-hidden="true"
-            class="hidden sm:flex items-center gap-2 absolute right-6 bottom-6 px-4 py-2 rounded-lg bg-navy/80 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-[0.22em] text-white/90 uppercase"
+            class="hidden sm:flex items-center gap-2 absolute right-6 bottom-6 px-4 py-2 rounded-lg bg-navy/85 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-[0.22em] text-white/95 uppercase"
           >
             <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-            CORTE NORTE / ESTILO PERSONAL
+            <span data-i18n="hero_badge">CORTE NORTE / ESTILO PERSONAL</span>
           </div>
         </div>
 
@@ -254,6 +374,7 @@
           <button
             type="button"
             data-cat="all"
+            data-i18n="filter_all"
             class="craft-filter-btn px-3 py-1 rounded-md bg-navy text-white transition-colors cursor-pointer"
           >
             Todos los servicios
@@ -262,6 +383,7 @@
           <button
             type="button"
             data-cat="corte"
+            data-i18n="filter_cut"
             class="craft-filter-btn px-3 py-1 rounded-md text-navy/80 hover:text-terracotta transition-colors cursor-pointer"
           >
             Corte clásico
@@ -270,6 +392,7 @@
           <button
             type="button"
             data-cat="degradado"
+            data-i18n="filter_fade"
             class="craft-filter-btn px-3 py-1 rounded-md text-navy/80 hover:text-terracotta transition-colors cursor-pointer"
           >
             Degradados
@@ -278,6 +401,7 @@
           <button
             type="button"
             data-cat="barba"
+            data-i18n="filter_beard"
             class="craft-filter-btn px-3 py-1 rounded-md text-navy/80 hover:text-terracotta transition-colors cursor-pointer"
           >
             Barba & Navaja
@@ -285,6 +409,7 @@
           <span class="text-terracotta" aria-hidden="true">•</span>
           <a
             href="#reservar"
+            data-i18n="filter_book"
             class="px-3 py-1 rounded-md text-terracotta hover:bg-terracotta/10 transition-colors"
           >
             Reserva online ↗
@@ -301,12 +426,12 @@
         <div class="max-w-2xl mb-12">
           <p class="inline-flex items-center gap-2.5 text-terracotta font-semibold text-xs tracking-[0.22em] uppercase mb-2">
             <span class="w-6 h-[2px] bg-terracotta" aria-hidden="true"></span>
-            La carta
+            <span data-i18n="services_kicker">La carta</span>
           </p>
-          <h2 class="font-display font-extrabold uppercase text-5xl sm:text-6xl text-navy tracking-tight">
+          <h2 data-i18n="services_title" class="font-display font-extrabold uppercase text-5xl sm:text-6xl text-navy tracking-tight">
             Elige tu estilo.
           </h2>
-          <p class="text-muted text-base mt-2">
+          <p data-i18n="services_subtitle" class="text-muted text-base mt-2">
             Precios cerrados, IVA incluido. El tiempo es el que reservamos para ti en la silla.
           </p>
         </div>
@@ -317,41 +442,156 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 2: EL EQUIPO (#equipo)
+         BLOQUE ATMÓSFERA: EL RITUAL DE LA CASA (Sin números + Línea de scroll)
          ========================================================= -->
-    <section id="equipo" class="py-16 sm:py-20 px-4 sm:px-8 bg-white border-y border-line">
+    <section id="ritual" class="navy-grain text-white py-16 sm:py-20 px-4 sm:px-8 border-y border-white/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/10">
+          <div>
+            <p class="inline-flex items-center gap-2.5 text-terracotta font-semibold text-xs tracking-[0.22em] uppercase mb-2">
+              <span class="w-6 h-[2px] bg-terracotta" aria-hidden="true"></span>
+              <span data-i18n="ritual_kicker">La experiencia</span>
+            </p>
+            <h2 data-i18n="ritual_title" class="font-display font-extrabold uppercase text-4xl sm:text-5xl tracking-tight">
+              El ritual de la casa.
+            </h2>
+          </div>
+          <p data-i18n="ritual_note" class="text-xs uppercase tracking-[0.2em] text-brass font-semibold">
+            Incluido en cada visita · Sin prisas
+          </p>
+        </div>
+
+        <!-- Contenedor con línea progresiva iluminada al scrollear -->
+        <div class="relative pt-10">
+          <!-- Línea conectora horizontal en escritorio -->
+          <div aria-hidden="true" class="hidden md:block absolute top-[62px] left-6 right-6 h-[2px] bg-white/10 rounded-full overflow-hidden">
+            <div
+              id="ritual-line-horizontal"
+              class="h-full w-0 bg-gradient-to-r from-terracotta via-terracotta to-brass rounded-full"
+            ></div>
+          </div>
+
+          <!-- Línea conectora vertical en móvil -->
+          <div aria-hidden="true" class="md:hidden absolute top-14 bottom-8 left-[23px] w-[2px] bg-white/10 rounded-full overflow-hidden">
+            <div
+              id="ritual-line-vertical"
+              class="w-full h-0 bg-gradient-to-b from-terracotta via-terracotta to-brass rounded-full"
+            ></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 relative z-10">
+            <!-- Pilar 1 -->
+            <div class="flex md:flex-col items-start gap-4 md:gap-5">
+              <div
+                data-ritual-step="0"
+                class="ritual-node is-active w-12 h-12 rounded-xl bg-navy border border-brass/35 flex items-center justify-center shrink-0 text-terracotta"
+              >
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 19L19 4l2 2-13 13H4v-2z" />
+                  <path d="M14 9l5 5" />
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="ritual_1_title" class="font-display font-bold uppercase text-2xl text-white">
+                  Diagnóstico & Tijera
+                </h3>
+                <p data-i18n="ritual_1_desc" class="text-sm text-white/75 leading-relaxed mt-2">
+                  Analizamos remolinos, facciones y caída natural del cabello antes de tocar la máquina.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pilar 2 -->
+            <div class="flex md:flex-col items-start gap-4 md:gap-5">
+              <div
+                data-ritual-step="1"
+                class="ritual-node w-12 h-12 rounded-xl bg-navy border border-brass/35 flex items-center justify-center shrink-0 text-terracotta"
+              >
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M8 3v3M12 2v4M16 3v3" />
+                  <rect x="4" y="9" width="16" height="11" rx="2" />
+                  <path d="M4 13h16" />
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="ritual_2_title" class="font-display font-bold uppercase text-2xl text-white">
+                  Toalla Caliente & Navaja
+                </h3>
+                <p data-i18n="ritual_2_desc" class="text-sm text-white/75 leading-relaxed mt-2">
+                  Compresa húmeda aromatizada con eucalipto y cedro para abrir el poro y relajar el rostro.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pilar 3 -->
+            <div class="flex md:flex-col items-start gap-4 md:gap-5">
+              <div
+                data-ritual-step="2"
+                class="ritual-node w-12 h-12 rounded-xl bg-navy border border-brass/35 flex items-center justify-center shrink-0 text-terracotta"
+              >
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                  <line x1="6" y1="2" x2="6" y2="4" />
+                  <line x1="10" y1="2" x2="10" y2="4" />
+                  <line x1="14" y1="2" x2="14" y2="4" />
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="ritual_3_title" class="font-display font-bold uppercase text-2xl text-white">
+                  Café de Especialidad
+                </h3>
+                <p data-i18n="ritual_3_desc" class="text-sm text-white/75 leading-relaxed mt-2">
+                  Un espresso recién molido o agua fría mientras te acomodas en nuestro sillón clásico.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: EL EQUIPO (#equipo) - Fotografías individuales callejeras
+         ========================================================= -->
+    <section id="equipo" class="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-line">
       <div class="max-w-6xl mx-auto">
         <div class="max-w-2xl mb-12">
           <p class="inline-flex items-center gap-2.5 text-terracotta font-semibold text-xs tracking-[0.22em] uppercase mb-2">
             <span class="w-6 h-[2px] bg-terracotta" aria-hidden="true"></span>
-            El equipo
+            <span data-i18n="team_kicker">El equipo</span>
           </p>
-          <h2 class="font-display font-extrabold uppercase text-5xl sm:text-6xl text-navy tracking-tight">
+          <h2 data-i18n="team_title" class="font-display font-extrabold uppercase text-5xl sm:text-6xl text-navy tracking-tight">
             Manos expertas.
           </h2>
-          <p class="text-muted text-base mt-2">
+          <p data-i18n="team_subtitle" class="text-muted text-base mt-2">
             Tres sillas, tres manos distintas. Si no tienes preferencia, en la reserva eliges «cualquiera».
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Barbero 1: Andrés Mira -->
-          <article class="bg-cream rounded-xl border border-line overflow-hidden flex flex-col justify-between group">
+          <!-- Barbero 1: Andrés Mira (Corte con tijera y peine) -->
+          <article class="bg-cream rounded-xl border border-line overflow-hidden flex flex-col justify-between group hover:border-navy/40 transition-colors">
             <div>
-              <div class="aspect-square overflow-hidden bg-navy-light relative">
+              <div class="aspect-[4/5] overflow-hidden bg-navy-light relative">
                 <img
-                  src="img/andres-barba-ritual.webp"
-                  alt="Cliente recibiendo un afeitado tradicional con navaja y brocha"
-                  onerror="this.src='https://placehold.co/800x800/243042/F8F6F2?text=Andres+Mira'"
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src="img/andres-tijera-800.webp"
+                  srcset="img/andres-tijera-400.webp 400w, img/andres-tijera-800.webp 800w"
+                  sizes="(min-width:768px) 31vw, 92vw"
+                  width="800" height="1000"
+                  loading="lazy" decoding="async"
+                  data-alt-key="barber_andres_alt"
+                  alt="Manos de Andrés cortando con tijera y peine el pelo de un cliente con barba larga y pendiente de aro"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
-                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-navy/90 text-white text-[11px] font-semibold uppercase tracking-wider">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
+                <span data-i18n="barber_andres_badge" class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-navy/90 border border-brass/30 text-white text-[11px] font-semibold uppercase tracking-wider">
                   Clásico y navaja
                 </span>
               </div>
               <div class="p-6 pb-4">
                 <h3 class="font-display font-bold uppercase text-3xl text-navy">Andrés Mira</h3>
-                <p class="text-muted text-sm leading-relaxed mt-2">
+                <p data-i18n="barber_andres_bio" class="text-muted text-sm leading-relaxed mt-2">
                   Abrió Corte Norte. Cortes clásicos con tijera y afeitado a navaja.
                 </p>
               </div>
@@ -362,29 +602,34 @@
                 data-barber="andres"
                 class="team-book w-full py-3 px-4 rounded-lg border border-navy text-navy hover:bg-navy hover:text-white text-xs font-semibold uppercase tracking-[0.12em] transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Reservar con este profesional</span>
+                <span data-i18n="team_book_btn">Reservar con este profesional</span>
                 <span aria-hidden="true">↗</span>
               </button>
             </div>
           </article>
 
-          <!-- Barbero 2: Leo Cardona -->
-          <article class="bg-cream rounded-xl border border-line overflow-hidden flex flex-col justify-between group">
+          <!-- Barbero 2: Leo Cardona (Degradado con máquina) -->
+          <article class="bg-cream rounded-xl border border-line overflow-hidden flex flex-col justify-between group hover:border-navy/40 transition-colors">
             <div>
-              <div class="aspect-square overflow-hidden bg-navy-light relative">
+              <div class="aspect-[4/5] overflow-hidden bg-navy-light relative">
                 <img
-                  src="img/leo-corte-tijera.webp"
-                  alt="Barbero recortando el cabello de un cliente con tijeras"
-                  onerror="this.src='https://placehold.co/800x800/243042/F8F6F2?text=Leo+Cardona'"
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src="img/leo-degradado-800.webp"
+                  srcset="img/leo-degradado-400.webp 400w, img/leo-degradado-800.webp 800w"
+                  sizes="(min-width:768px) 31vw, 92vw"
+                  width="800" height="1000"
+                  loading="lazy" decoding="async"
+                  data-alt-key="barber_leo_alt"
+                  alt="Mano de Leo haciendo un degradado con máquina en el lateral de la cabeza de un cliente, visto de perfil"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
-                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-navy/90 text-white text-[11px] font-semibold uppercase tracking-wider">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
+                <span data-i18n="barber_leo_badge" class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-navy/90 border border-brass/30 text-white text-[11px] font-semibold uppercase tracking-wider">
                   Degradados
                 </span>
               </div>
               <div class="p-6 pb-4">
                 <h3 class="font-display font-bold uppercase text-3xl text-navy">Leo Cardona</h3>
-                <p class="text-muted text-sm leading-relaxed mt-2">
+                <p data-i18n="barber_leo_bio" class="text-muted text-sm leading-relaxed mt-2">
                   Degradados, texturas y líneas. El que buscas si traes una foto de referencia.
                 </p>
               </div>
@@ -395,29 +640,34 @@
                 data-barber="leo"
                 class="team-book w-full py-3 px-4 rounded-lg border border-navy text-navy hover:bg-navy hover:text-white text-xs font-semibold uppercase tracking-[0.12em] transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Reservar con este profesional</span>
+                <span data-i18n="team_book_btn">Reservar con este profesional</span>
                 <span aria-hidden="true">↗</span>
               </button>
             </div>
           </article>
 
-          <!-- Barbera 3: Nuria Sanz -->
-          <article class="bg-cream rounded-xl border border-line overflow-hidden flex flex-col justify-between group">
+          <!-- Barbera 3: Nuria Sanz (Perfilado de barba con navaja) -->
+          <article class="bg-cream rounded-xl border border-line overflow-hidden flex flex-col justify-between group hover:border-navy/40 transition-colors">
             <div>
-              <div class="aspect-square overflow-hidden bg-navy-light relative">
+              <div class="aspect-[4/5] overflow-hidden bg-navy-light relative">
                 <img
-                  src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80"
-                  alt="Nuria Sanz, barbera, con navaja y peine"
-                  onerror="this.src='https://placehold.co/800x800/243042/F8F6F2?text=Nuria+Sanz'"
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src="img/nuria-navaja-800.webp"
+                  srcset="img/nuria-navaja-400.webp 400w, img/nuria-navaja-800.webp 800w"
+                  sizes="(min-width:768px) 31vw, 92vw"
+                  width="800" height="1000"
+                  loading="lazy" decoding="async"
+                  data-alt-key="barber_nuria_alt"
+                  alt="Nuria perfilando con navaja la barba de un cliente, con la otra mano sujetándole la barbilla"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
-                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-navy/90 text-white text-[11px] font-semibold uppercase tracking-wider">
-                  Barba
+                <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
+                <span data-i18n="barber_nuria_badge" class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-navy/90 border border-brass/30 text-white text-[11px] font-semibold uppercase tracking-wider">
+                  Barba y estilo
                 </span>
               </div>
               <div class="p-6 pb-4">
                 <h3 class="font-display font-bold uppercase text-3xl text-navy">Nuria Sanz</h3>
-                <p class="text-muted text-sm leading-relaxed mt-2">
+                <p data-i18n="barber_nuria_bio" class="text-muted text-sm leading-relaxed mt-2">
                   Diseño y cuidado de barba. Perfila sin dejarte la cara irritada.
                 </p>
               </div>
@@ -428,7 +678,7 @@
                 data-barber="nuria"
                 class="team-book w-full py-3 px-4 rounded-lg border border-navy text-navy hover:bg-navy hover:text-white text-xs font-semibold uppercase tracking-[0.12em] transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Reservar con este profesional</span>
+                <span data-i18n="team_book_btn">Reservar con este profesional</span>
                 <span aria-hidden="true">↗</span>
               </button>
             </div>
@@ -445,70 +695,66 @@
         <div class="max-w-2xl mb-12">
           <p class="inline-flex items-center gap-2.5 text-terracotta font-semibold text-xs tracking-[0.22em] uppercase mb-2">
             <span class="w-6 h-[2px] bg-terracotta" aria-hidden="true"></span>
-            Reserva online
+            <span data-i18n="booking_kicker">Reserva online</span>
           </p>
-          <h2 id="reservar-title" class="font-display font-extrabold uppercase text-5xl sm:text-6xl text-navy tracking-tight">
+          <h2 id="reservar-title" data-i18n="booking_title" class="font-display font-extrabold uppercase text-5xl sm:text-6xl text-navy tracking-tight">
             Reserva tu cita
           </h2>
-          <p class="text-muted text-base mt-2">
+          <p data-i18n="booking_subtitle" class="text-muted text-base mt-2">
             Selecciona el servicio, el profesional y el horario. La disponibilidad es simulada y no se realiza una reserva real.
           </p>
         </div>
 
         <!-- Formulario principal en grid con panel lateral sticky -->
         <form id="booking" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" novalidate>
-          
+
           <!-- Columna izquierda: 4 pasos -->
           <div class="lg:col-span-8 space-y-8">
-            
+
             <!-- PASO 1: Servicio -->
             <fieldset id="step-servicio" class="bg-white p-6 sm:p-8 rounded-xl border border-line shadow-xs">
               <legend class="float-left w-full flex items-center gap-3 font-display font-bold uppercase text-2xl sm:text-3xl text-navy mb-5">
-                <span class="w-8 h-8 rounded-full bg-navy text-white font-sans font-bold text-sm flex items-center justify-center">1</span>
-                <span>Servicio</span>
+                <span data-i18n="step_1_title">Servicio</span>
               </legend>
               <div class="clear-both"></div>
-              <div id="service-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" role="radiogroup" aria-label="Servicio"></div>
+              <div id="service-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" role="radiogroup"></div>
             </fieldset>
 
             <!-- PASO 2: Barbero -->
             <fieldset id="step-barbero" class="bg-white p-6 sm:p-8 rounded-xl border border-line shadow-xs">
               <legend class="float-left w-full flex items-center gap-3 font-display font-bold uppercase text-2xl sm:text-3xl text-navy mb-5">
-                <span class="w-8 h-8 rounded-full bg-navy text-white font-sans font-bold text-sm flex items-center justify-center">2</span>
-                <span>Barbero</span>
+                <span data-i18n="step_2_title">Barbero</span>
               </legend>
               <div class="clear-both"></div>
-              <div id="barber-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup" aria-label="Barbero"></div>
+              <div id="barber-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup"></div>
             </fieldset>
 
             <!-- PASO 3: Día y Hora -->
             <fieldset id="step-fecha" class="bg-white p-6 sm:p-8 rounded-xl border border-line shadow-xs">
               <legend class="float-left w-full flex items-center gap-3 font-display font-bold uppercase text-2xl sm:text-3xl text-navy mb-5">
-                <span class="w-8 h-8 rounded-full bg-navy text-white font-sans font-bold text-sm flex items-center justify-center">3</span>
-                <span>Día y hora</span>
+                <span data-i18n="step_3_title">Día y hora</span>
               </legend>
               <div class="clear-both"></div>
 
-              <div id="days" role="radiogroup" aria-label="Día" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
-              
+              <div id="days" role="radiogroup" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
+
               <p id="slots-hint" class="text-xs text-muted mt-5 mb-3">
                 Elige un día para ver las horas libres.
               </p>
-              
-              <div id="slots" role="radiogroup" aria-label="Hora" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
+
+              <div id="slots" role="radiogroup" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
             </fieldset>
 
             <!-- PASO 4: Tus datos -->
             <fieldset id="step-datos" class="bg-white p-6 sm:p-8 rounded-xl border border-line shadow-xs">
               <legend class="float-left w-full flex items-center gap-3 font-display font-bold uppercase text-2xl sm:text-3xl text-navy mb-5">
-                <span class="w-8 h-8 rounded-full bg-navy text-white font-sans font-bold text-sm flex items-center justify-center">4</span>
-                <span>Tus datos</span>
+                <span data-i18n="step_4_title">Tus datos</span>
               </legend>
               <div class="clear-both"></div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                  <label for="nombre" data-i18n="label_name" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
                     Nombre
                   </label>
                   <input
@@ -522,13 +768,13 @@
                     aria-describedby="err-nombre"
                     class="w-full px-4 py-3 rounded-lg border border-line bg-cream/60 text-ink text-sm focus:outline-none focus:bg-white focus:border-terracotta transition-colors"
                   />
-                  <p id="err-nombre" aria-live="polite" hidden class="text-xs font-medium text-red-600 mt-1.5">
+                  <p id="err-nombre" data-i18n="err_name" aria-live="polite" hidden class="text-xs font-medium text-red-600 mt-1.5">
                     Escribe tu nombre para la reserva.
                   </p>
                 </div>
 
                 <div>
-                  <label for="telefono" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                  <label for="telefono" data-i18n="label_phone" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
                     Teléfono móvil
                   </label>
                   <input
@@ -543,10 +789,10 @@
                     aria-describedby="help-tel err-telefono"
                     class="w-full px-4 py-3 rounded-lg border border-line bg-cream/60 text-ink text-sm focus:outline-none focus:bg-white focus:border-terracotta transition-colors"
                   />
-                  <p id="help-tel" class="text-[11px] text-muted mt-1.5">
+                  <p id="help-tel" data-i18n="help_phone" class="text-[11px] text-muted mt-1.5">
                     Solo para avisarte si hay un cambio de hora. Nueve dígitos.
                   </p>
-                  <p id="err-telefono" aria-live="polite" hidden class="text-xs font-medium text-red-600 mt-1">
+                  <p id="err-telefono" data-i18n="err_phone" aria-live="polite" hidden class="text-xs font-medium text-red-600 mt-1">
                     Revisa el teléfono: necesita al menos 9 dígitos.
                   </p>
                 </div>
@@ -555,29 +801,29 @@
           </div>
 
           <!-- Columna derecha: Panel resumen "Tu cita" en tiempo real -->
-          <aside aria-live="polite" class="lg:col-span-4 lg:sticky lg:top-24 bg-navy text-white rounded-xl p-6 sm:p-7 shadow-xl">
+          <aside aria-live="polite" class="lg:col-span-4 lg:sticky lg:top-24 navy-grain text-white rounded-xl p-6 sm:p-7 shadow-xl border border-white/10">
             <div class="flex items-center justify-between border-b border-white/15 pb-4">
-              <h3 class="font-display font-bold uppercase text-3xl tracking-tight">Tu cita</h3>
-              <span class="px-2.5 py-1 rounded bg-white/10 text-[10px] font-semibold uppercase tracking-widest text-terracotta">
+              <h3 data-i18n="summary_title" class="font-display font-bold uppercase text-3xl tracking-tight">Tu cita</h3>
+              <span data-i18n="summary_badge" class="px-2.5 py-1 rounded bg-white/10 border border-brass/30 text-[10px] font-semibold uppercase tracking-widest text-brass">
                 Resumen
               </span>
             </div>
 
             <dl id="summary" class="mt-5 space-y-4 text-sm">
               <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
-                <dt class="text-white/60">Servicio</dt>
+                <dt data-i18n="summary_service" class="text-white/60">Servicio</dt>
                 <dd data-k="servicio" class="font-medium text-right text-white">—</dd>
               </div>
               <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
-                <dt class="text-white/60">Barbero</dt>
+                <dt data-i18n="summary_barber" class="text-white/60">Barbero</dt>
                 <dd data-k="barbero" class="font-medium text-right text-white">—</dd>
               </div>
               <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
-                <dt class="text-white/60">Cuándo</dt>
+                <dt data-i18n="summary_when" class="text-white/60">Cuándo</dt>
                 <dd data-k="cuando" class="font-medium text-right text-white">—</dd>
               </div>
               <div class="flex items-baseline justify-between gap-4 pt-1">
-                <dt class="text-white/80 font-semibold uppercase tracking-wider text-xs">Total</dt>
+                <dt data-i18n="summary_total" class="text-white/80 font-semibold uppercase tracking-wider text-xs">Total</dt>
                 <dd data-k="total" class="font-display font-extrabold text-3xl text-terracotta">—</dd>
               </div>
             </dl>
@@ -586,12 +832,13 @@
 
             <button
               type="submit"
+              data-i18n="summary_submit"
               class="w-full mt-6 py-4 px-5 rounded-lg bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.16em] shadow-lg shadow-terracotta/25 transition-all cursor-pointer"
             >
               Confirmar cita de prueba
             </button>
 
-            <p class="text-[11px] text-white/60 leading-relaxed mt-4 text-center">
+            <p data-i18n="summary_cancel_policy" class="text-[11px] text-white/60 leading-relaxed mt-4 text-center">
               Puedes cancelar o cambiar hasta 2 horas antes, sin coste.
             </p>
           </aside>
@@ -606,7 +853,7 @@
         >
           <p class="inline-flex items-center gap-2 text-terracotta font-semibold text-xs tracking-[0.22em] uppercase">
             <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-            Reserva confirmada
+            <span data-i18n="confirm_kicker">Reserva confirmada</span>
           </p>
           <h3 id="confirm-title" class="font-display font-extrabold uppercase text-4xl sm:text-5xl text-navy mt-2"></h3>
           <p id="confirm-text" class="text-muted text-base leading-relaxed mt-3"></p>
@@ -616,90 +863,107 @@
               id="ics"
               download="cita-corte-norte.ics"
               href="#"
+              data-i18n="confirm_ics"
               class="px-5 py-3 rounded-lg bg-navy hover:bg-navy-light text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
             >
               Añadir a mi calendario (.ics)
             </a>
             <a
               id="wa"
-              href="#"
-              target="_blank"
-              rel="noopener"
+              href="#reservar"
+              data-i18n="confirm_book_again"
               class="px-5 py-3 rounded-lg border border-navy text-navy hover:bg-navy hover:text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
             >
-              Enviar por WhatsApp
+              Ver el formulario de reserva
             </a>
             <button
               type="button"
               id="nueva"
+              data-i18n="confirm_new"
               class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-terracotta hover:underline cursor-pointer"
             >
               Hacer otra reserva
             </button>
           </div>
 
-          <p class="mt-6 pt-5 border-t border-line text-xs text-muted">
-            Demo: la reserva no se guarda en ningún servidor. En el sitio real llega a la agenda de la barbería y al WhatsApp del negocio.
+          <p data-i18n="confirm_demo_note" class="mt-6 pt-5 border-t border-line text-xs text-muted">
+            Demo: la reserva no se guarda en ningún servidor. En el sitio real llega a la agenda de la barbería.
           </p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         SECCIÓN 4: DÓNDE ESTAMOS (#local)
+         SECCIÓN 4: DÓNDE ESTAMOS (#local) - Interior orgánico del local
          ========================================================= -->
     <section id="local" class="py-16 sm:py-20 px-4 sm:px-8 bg-white border-t border-line">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <figure class="lg:col-span-6 rounded-xl overflow-hidden border border-line bg-navy-light aspect-[4/3]">
+        <figure class="lg:col-span-6 rounded-xl overflow-hidden border border-line bg-cream-dark aspect-[4/3] relative group shadow-sm">
           <img
-            src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80"
-            alt="Interior de la barbería con dos sillones clásicos y azulejo verde"
-            onerror="this.src='https://placehold.co/1200x900/243042/F8F6F2?text=Interior+Corte+Norte'"
-            class="w-full h-full object-cover"
+            src="img/local-1000.webp"
+            srcset="img/local-600.webp 600w, img/local-1000.webp 1000w"
+            sizes="(min-width:1024px) 45vw, 92vw"
+            width="1600" height="1067"
+            loading="lazy" decoding="async"
+            data-alt-key="local_alt"
+            alt="Pared de madera oscura con tijeras de peluquería colgadas en el local de Corte Norte, en Ruzafa"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
           />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-lg bg-navy/90 backdrop-blur-sm border border-brass/35 text-[11px] font-semibold uppercase tracking-[0.2em] text-cream">
+            Ruzafa · Valencia
+          </div>
         </figure>
 
         <div class="lg:col-span-6 space-y-5">
           <div>
             <p class="inline-flex items-center gap-2.5 text-terracotta font-semibold text-xs tracking-[0.22em] uppercase mb-2">
               <span class="w-6 h-[2px] bg-terracotta" aria-hidden="true"></span>
-              Dónde estamos
+              <span data-i18n="location_kicker">Dónde estamos</span>
             </p>
-            <h2 class="font-display font-extrabold uppercase text-5xl sm:text-6xl text-navy tracking-tight">
+            <h2 data-i18n="location_title" class="font-display font-extrabold uppercase text-5xl sm:text-6xl text-navy tracking-tight">
               Un lugar para volver.
             </h2>
           </div>
 
-          <p class="text-muted text-base leading-relaxed">
+          <p data-i18n="location_desc" class="text-muted text-base leading-relaxed">
             Dos sillones, un banco de madera y café mientras esperas. Estamos a cinco minutos del Mercado de Ruzafa.
           </p>
 
-          <address class="not-italic p-4 rounded-lg bg-cream border border-line text-sm text-navy font-medium">
-            Calle de ejemplo, 00 · 46006 Valencia
-            <span class="block text-xs text-muted font-normal mt-0.5">Dirección ficticia de la demo</span>
+          <address class="not-italic p-4 rounded-lg bg-cream border border-line text-sm text-navy font-medium flex items-center justify-between gap-4">
+            <div>
+              <span data-i18n="location_address">Calle de ejemplo, 00 · 46006 Valencia</span>
+              <span data-i18n="location_address_note" class="block text-xs text-muted font-normal mt-0.5">Dirección ficticia de la demo</span>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-white border border-line flex items-center justify-center text-terracotta shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
           </address>
 
           <div class="rounded-xl border border-line overflow-hidden">
             <table class="w-full text-sm text-left">
-              <caption class="bg-navy text-white font-display font-bold uppercase tracking-wider text-lg px-5 py-2.5 text-left">
+              <caption data-i18n="hours_caption" class="bg-navy text-white font-display font-bold uppercase tracking-wider text-lg px-5 py-2.5 text-left">
                 Horario
               </caption>
               <tbody class="divide-y divide-line bg-cream/50">
                 <tr>
-                  <th scope="row" class="px-5 py-3 font-medium text-muted">Lunes</th>
-                  <td class="px-5 py-3 text-right font-semibold text-terracotta">Cerrado</td>
+                  <th scope="row" data-i18n="hours_mon" class="px-5 py-3 font-medium text-muted">Lunes</th>
+                  <td data-i18n="hours_closed" class="px-5 py-3 text-right font-semibold text-terracotta">Cerrado</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="px-5 py-3 font-medium text-navy">Martes a viernes</th>
+                  <th scope="row" data-i18n="hours_tue_fri" class="px-5 py-3 font-medium text-navy">Martes a viernes</th>
                   <td class="px-5 py-3 text-right font-semibold text-navy">10:00 – 20:00</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="px-5 py-3 font-medium text-navy">Sábado</th>
+                  <th scope="row" data-i18n="hours_sat" class="px-5 py-3 font-medium text-navy">Sábado</th>
                   <td class="px-5 py-3 text-right font-semibold text-navy">9:00 – 15:00</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="px-5 py-3 font-medium text-muted">Domingo</th>
-                  <td class="px-5 py-3 text-right font-semibold text-terracotta">Cerrado</td>
+                  <th scope="row" data-i18n="hours_sun" class="px-5 py-3 font-medium text-muted">Domingo</th>
+                  <td data-i18n="hours_closed_2" class="px-5 py-3 text-right font-semibold text-terracotta">Cerrado</td>
                 </tr>
               </tbody>
             </table>
@@ -716,9 +980,9 @@
         <div class="mb-10">
           <p class="inline-flex items-center gap-2.5 text-terracotta font-semibold text-xs tracking-[0.22em] uppercase mb-2">
             <span class="w-6 h-[2px] bg-terracotta" aria-hidden="true"></span>
-            Dudas
+            <span data-i18n="faq_kicker">Dudas</span>
           </p>
-          <h2 class="font-display font-extrabold uppercase text-4xl sm:text-5xl text-navy tracking-tight">
+          <h2 data-i18n="faq_title" class="font-display font-extrabold uppercase text-4xl sm:text-5xl text-navy tracking-tight">
             Preguntas frecuentes
           </h2>
         </div>
@@ -726,30 +990,30 @@
         <div class="space-y-3.5">
           <details class="group bg-white rounded-xl border border-line p-5 open:border-navy/40 transition-colors">
             <summary class="flex items-center justify-between gap-4 font-semibold text-navy cursor-pointer">
-              <span>¿Y si llego tarde?</span>
+              <span data-i18n="faq_q1">¿Y si llego tarde?</span>
               <span class="faq-icon text-terracotta text-xl font-normal transition-transform duration-200">+</span>
             </summary>
-            <p class="text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-line/70">
+            <p data-i18n="faq_a1" class="text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-line/70">
               Te esperamos 10 minutos. Después, si el barbero tiene la siguiente cita, movemos la tuya a la primera hora libre.
             </p>
           </details>
 
           <details class="group bg-white rounded-xl border border-line p-5 open:border-navy/40 transition-colors">
             <summary class="flex items-center justify-between gap-4 font-semibold text-navy cursor-pointer">
-              <span>¿Atendéis sin cita?</span>
+              <span data-i18n="faq_q2">¿Atendéis sin cita?</span>
               <span class="faq-icon text-terracotta text-xl font-normal transition-transform duration-200">+</span>
             </summary>
-            <p class="text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-line/70">
+            <p data-i18n="faq_a2" class="text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-line/70">
               Sí, si hay un hueco. Con reserva no esperas.
             </p>
           </details>
 
           <details class="group bg-white rounded-xl border border-line p-5 open:border-navy/40 transition-colors">
             <summary class="flex items-center justify-between gap-4 font-semibold text-navy cursor-pointer">
-              <span>¿Cómo pago?</span>
+              <span data-i18n="faq_q3">¿Cómo pago?</span>
               <span class="faq-icon text-terracotta text-xl font-normal transition-transform duration-200">+</span>
             </summary>
-            <p class="text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-line/70">
+            <p data-i18n="faq_a3" class="text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-line/70">
               En el local, con tarjeta, Bizum o efectivo.
             </p>
           </details>
@@ -762,113 +1026,381 @@
   <!-- =========================================================
        FOOTER
        ========================================================= -->
-  <footer class="bg-navy text-white/75 border-t border-white/10 py-10 px-4 sm:px-8 text-xs">
+  <footer class="navy-grain text-white/75 border-t border-white/10 py-10 px-4 sm:px-8 text-xs">
     <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
       <p class="leading-relaxed">
         <strong class="text-white text-sm block mb-1">Barbería Corte Norte</strong>
-        Negocio ficticio creado para un portafolio.
+        <span data-i18n="footer_desc">Negocio ficticio creado para un portafolio.</span>
       </p>
       <p class="sm:text-center">
-        <button
-          type="button"
-          onclick="showToast('Aviso de privacidad: esta demo no recopila ni almacena datos personales en servidores.')"
+        <a
+          href="privacidad.html"
+          id="privacy-btn"
+          data-i18n="footer_privacy"
           class="underline decoration-white/30 hover:text-white cursor-pointer"
         >
           Privacidad
-        </button>
+        </a>
+        <span aria-hidden="true" class="mx-2 text-white/30">·</span>
+        <button type="button" id="cookie-prefs-btn" data-i18n="footer_cookies" class="underline decoration-white/30 hover:text-white cursor-pointer">Cookies</button>
       </p>
       <p class="sm:text-right">
-        Sitio hecho por
+        <span data-i18n="footer_made_by">Sitio hecho por</span>
         <a
           href="https://jormanbravo.com/"
           target="_blank"
           rel="noopener"
-          class="text-white font-semibold hover:text-terracotta transition-colors"
+          class="text-white font-semibold hover:text-terracotta transition-colors ml-1"
         >
-          Jorman Bravo · Desarrollo web
+          <span data-i18n="demo_banner_author">Jorman Bravo · Desarrollo web</span>
         </a>
       </p>
     </div>
   </footer>
 
-  <!-- Notificación flotante (reemplazo limpio sin alert) -->
+  <!-- Notificación flotante (sin alert) -->
   <div
     id="toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-lg bg-navy text-white text-xs font-medium shadow-xl border border-white/15"
+    class="fixed bottom-24 right-6 z-50 hidden max-w-sm px-4 py-3 rounded-lg bg-navy text-white text-xs font-medium shadow-xl border border-white/15"
   ></div>
 
   <!-- =========================================================
-       LÓGICA DE LA APLICACIÓN (Carta, Filtros, Reserva, .ics y WhatsApp)
+       LÓGICA COMPLETA: BILINGÜE ES/EN, CARTA, FILTROS, RESERVA Y .ICS
        ========================================================= -->
   <script>
-    // Datos de servicios alineados con la carta y estructura JSON-LD
+    // Diccionario completo ES / EN
+    const I18N = {
+      es: {
+        page_title: 'Barbería Corte Norte · Reserva tu cita en Ruzafa, Valencia',
+        skip_link: 'Saltar a la reserva',
+        demo_banner_prefix: 'Proyecto de demostración: negocio ficticio. Diseño y desarrollo de',
+        demo_banner_author: 'Jorman Bravo · Desarrollo web',
+        brand_tagline: 'BARBERÍA DE AUTOR · EST. RUZAFA',
+        nav_services: 'Servicios',
+        nav_ritual: 'El Ritual',
+        nav_team: 'Equipo',
+        nav_location: 'Ubicación',
+        nav_book: 'Reservar',
+        hero_kicker: 'RUZAFA · VALENCIA',
+        hero_title_1: 'BUEN CORTE.',
+        hero_title_2: 'MEJOR ACTITUD.',
+        hero_subtitle: 'El oficio de siempre, con una mirada actual. Cortes precisos, barbas bien cuidadas y tiempo reservado para ti.',
+        hero_cta_primary: 'Reservar cita',
+        hero_cta_secondary: 'Explorar servicios',
+        hero_days_week: 'Mar–Vie',
+        hero_days_sat: 'Sáb',
+        hero_craft_tag: 'Tijera & Navaja',
+        hero_badge: 'CORTE NORTE / ESTILO PERSONAL',
+        filter_all: 'Todos los servicios',
+        filter_cut: 'Corte clásico',
+        filter_fade: 'Degradados',
+        filter_beard: 'Barba & Navaja',
+        filter_book: 'Reserva online ↗',
+        services_kicker: 'La carta',
+        services_title: 'Elige tu estilo.',
+        services_subtitle: 'Precios cerrados, IVA incluido. El tiempo es el que reservamos para ti en la silla.',
+        service_choose: 'Elegir',
+        ritual_kicker: 'La experiencia',
+        ritual_title: 'El ritual de la casa.',
+        ritual_note: 'Incluido en cada visita · Sin prisas',
+        ritual_1_title: 'Diagnóstico & Tijera',
+        ritual_1_desc: 'Analizamos remolinos, facciones y caída natural del cabello antes de tocar la máquina.',
+        ritual_2_title: 'Toalla Caliente & Navaja',
+        ritual_2_desc: 'Compresa húmeda aromatizada con eucalipto y cedro para abrir el poro y relajar el rostro.',
+        ritual_3_title: 'Café de Especialidad',
+        ritual_3_desc: 'Un espresso recién molido o agua fría mientras te acomodas en nuestro sillón clásico.',
+        team_kicker: 'El equipo',
+        team_title: 'Manos expertas.',
+        team_subtitle: 'Tres sillas, tres manos distintas. Si no tienes preferencia, en la reserva eliges «cualquiera».',
+        barber_andres_badge: 'Clásico y navaja',
+        barber_andres_bio: 'Abrió Corte Norte. Cortes clásicos con tijera y afeitado a navaja.',
+        barber_leo_badge: 'Degradados',
+        barber_leo_bio: 'Degradados, texturas y líneas. El que buscas si traes una foto de referencia.',
+        barber_nuria_badge: 'Barba y estilo',
+        barber_nuria_bio: 'Diseño y cuidado de barba. Perfila sin dejarte la cara irritada.',
+        team_book_btn: 'Reservar con este profesional',
+        booking_kicker: 'Reserva online',
+        booking_title: 'Reserva tu cita',
+        booking_subtitle: 'Selecciona el servicio, el profesional y el horario. La disponibilidad es simulada y no se realiza una reserva real.',
+        step_1_title: 'Servicio',
+        step_2_title: 'Barbero',
+        step_3_title: 'Día y hora',
+        step_4_title: 'Tus datos',
+        slots_pick_day: 'Elige un día para ver las horas libres.',
+        slots_available_for: 'Horas disponibles para el',
+        label_name: 'Nombre',
+        placeholder_name: 'Ej. Javier',
+        err_name: 'Escribe tu nombre para la reserva.',
+        label_phone: 'Teléfono móvil',
+        help_phone: 'Solo para avisarte si hay un cambio de hora. Nueve dígitos.',
+        err_phone: 'Revisa el teléfono: necesita al menos 9 dígitos.',
+        err_slot_required: 'Selecciona un día y una hora disponible en el paso 3 antes de confirmar.',
+        summary_title: 'Tu cita',
+        summary_badge: 'Resumen',
+        summary_service: 'Servicio',
+        summary_barber: 'Barbero',
+        summary_when: 'Cuándo',
+        summary_choose_time: '(elige hora)',
+        summary_total: 'Total',
+        summary_submit: 'Confirmar cita de prueba',
+        summary_cancel_policy: 'Puedes cancelar o cambiar hasta 2 horas antes, sin coste.',
+        confirm_kicker: 'Reserva confirmada',
+        confirm_ready: '¡Todo listo,',
+        confirm_ics: 'Añadir a mi calendario (.ics)',
+        confirm_book_again: 'Volver al formulario',
+        confirm_new: 'Hacer otra reserva',
+        confirm_demo_note: 'Demo: la reserva no se guarda en ningún servidor. En el sitio real llega a la agenda de la barbería.',
+        location_kicker: 'Dónde estamos',
+        location_title: 'Un lugar para volver.',
+        location_desc: 'Dos sillones, un banco de madera y café mientras esperas. Estamos a cinco minutos del Mercado de Ruzafa.',
+        location_address: 'Calle de ejemplo, 00 · 46006 Valencia',
+        location_address_note: 'Dirección ficticia de la demo',
+        hours_caption: 'Horario',
+        hours_mon: 'Lunes',
+        hours_tue_fri: 'Martes a viernes',
+        hours_sat: 'Sábado',
+        hours_sun: 'Domingo',
+        hours_closed: 'Cerrado',
+        hours_closed_2: 'Cerrado',
+        faq_kicker: 'Dudas',
+        faq_title: 'Preguntas frecuentes',
+        faq_q1: '¿Y si llego tarde?',
+        faq_a1: 'Te esperamos 10 minutos. Después, si el barbero tiene la siguiente cita, movemos la tuya a la primera hora libre.',
+        faq_q2: '¿Atendéis sin cita?',
+        faq_a2: 'Sí, si hay un hueco. Con reserva no esperas.',
+        faq_q3: '¿Cómo pago?',
+        faq_a3: 'En el local, con tarjeta, Bizum o efectivo.',
+        footer_desc: 'Negocio ficticio creado para un portafolio.',
+        footer_privacy: 'Privacidad',
+        footer_cookies: 'Cookies',
+        footer_made_by: 'Sitio hecho por',
+        privacy_toast: 'Aviso de privacidad: esta demo no recopila ni almacena datos personales en servidores.',
+        lang_switched_toast: 'Idioma cambiado a Español',
+        hero_alt: 'Interior de la barbería Corte Norte con tres barberos trabajando bajo lámparas de bombilla, con un poste de barbero y capas negras',
+        barber_andres_alt: 'Manos de Andrés cortando con tijera y peine el pelo de un cliente con barba larga y pendiente de aro',
+        barber_leo_alt: 'Mano de Leo haciendo un degradado con máquina en el lateral de la cabeza de un cliente, visto de perfil',
+        barber_nuria_alt: 'Nuria perfilando con navaja la barba de un cliente, con la otra mano sujetándole la barbilla',
+        local_alt: 'Pared de madera oscura con tijeras de peluquería colgadas en el local de Corte Norte, en Ruzafa'
+      },
+      en: {
+        page_title: 'Corte Norte Barbershop · Book your appointment in Ruzafa, Valencia',
+        skip_link: 'Skip to booking',
+        demo_banner_prefix: 'Portfolio demo project: fictional business. Design and development by',
+        demo_banner_author: 'Jorman Bravo · Web Development',
+        brand_tagline: 'SIGNATURE BARBERSHOP · EST. RUZAFA',
+        nav_services: 'Services',
+        nav_ritual: 'The Ritual',
+        nav_team: 'Team',
+        nav_location: 'Location',
+        nav_book: 'Book now',
+        hero_kicker: 'RUZAFA · VALENCIA',
+        hero_title_1: 'GREAT CUT.',
+        hero_title_2: 'BETTER ATTITUDE.',
+        hero_subtitle: 'Traditional craft with a modern eye. Precision cuts, well-groomed beards, and time reserved just for you.',
+        hero_cta_primary: 'Book appointment',
+        hero_cta_secondary: 'Explore services',
+        hero_days_week: 'Tue–Fri',
+        hero_days_sat: 'Sat',
+        hero_craft_tag: 'Scissor & Razor',
+        hero_badge: 'CORTE NORTE / PERSONAL STYLE',
+        filter_all: 'All services',
+        filter_cut: 'Classic cut',
+        filter_fade: 'Skin fades',
+        filter_beard: 'Beard & Razor',
+        filter_book: 'Book online ↗',
+        services_kicker: 'The menu',
+        services_title: 'Choose your style.',
+        services_subtitle: 'Flat rates, VAT included. The duration listed is the exact time reserved for you in the chair.',
+        service_choose: 'Select',
+        ritual_kicker: 'The experience',
+        ritual_title: 'The house ritual.',
+        ritual_note: 'Included with every visit · Unhurried craft',
+        ritual_1_title: 'Consultation & Scissor',
+        ritual_1_desc: 'We analyze hair growth patterns, face shape, and natural fall before picking up the clippers.',
+        ritual_2_title: 'Hot Towel & Razor',
+        ritual_2_desc: 'Steamed towel infused with eucalyptus and cedarwood to open pores and relax the skin.',
+        ritual_3_title: 'Specialty Espresso',
+        ritual_3_desc: 'Freshly ground espresso or chilled water while you settle into our vintage barber chair.',
+        team_kicker: 'The team',
+        team_title: 'Skilled hands.',
+        team_subtitle: 'Three chairs, three distinct styles. If you have no preference, select «Anyone» when booking.',
+        barber_andres_badge: 'Classic & razor',
+        barber_andres_bio: 'Founder of Corte Norte. Classic scissor cuts and traditional straight-razor shaves.',
+        barber_leo_badge: 'Fades',
+        barber_leo_bio: 'Skin fades, texture, and sharp line-ups. Your go-to barber if you bring a reference photo.',
+        barber_nuria_badge: 'Beard & styling',
+        barber_nuria_bio: 'Beard shaping and grooming. Crisp contours without leaving your skin irritated.',
+        team_book_btn: 'Book with this barber',
+        booking_kicker: 'Online booking',
+        booking_title: 'Book your appointment',
+        booking_subtitle: 'Select your service, barber, and time slot. Availability is simulated and no real booking is placed.',
+        step_1_title: 'Service',
+        step_2_title: 'Barber',
+        step_3_title: 'Day & time',
+        step_4_title: 'Your details',
+        slots_pick_day: 'Choose a day to view available time slots.',
+        slots_available_for: 'Available times for',
+        label_name: 'First name',
+        placeholder_name: 'e.g. Alex',
+        err_name: 'Please enter your name for the booking.',
+        label_phone: 'Mobile phone',
+        help_phone: 'Only used to notify you of schedule changes. At least 9 digits.',
+        err_phone: 'Check your phone number: at least 9 digits required.',
+        err_slot_required: 'Please select an available day and time in step 3 before confirming.',
+        summary_title: 'Your booking',
+        summary_badge: 'Summary',
+        summary_service: 'Service',
+        summary_barber: 'Barber',
+        summary_when: 'When',
+        summary_choose_time: '(pick a time)',
+        summary_total: 'Total',
+        summary_submit: 'Confirm test booking',
+        summary_cancel_policy: 'Free cancellation or rescheduling up to 2 hours before your appointment.',
+        confirm_kicker: 'Booking confirmed',
+        confirm_ready: 'All set,',
+        confirm_ics: 'Add to calendar (.ics)',
+        confirm_book_again: 'Back to the booking form',
+        confirm_new: 'Make another booking',
+        confirm_demo_note: 'Demo: this booking is not saved to any server. On a live site it syncs with the shop calendar.',
+        location_kicker: 'Where to find us',
+        location_title: 'A place to return to.',
+        location_desc: 'Two vintage chairs, a solid wood bench, and fresh coffee while you wait. Five minutes from Ruzafa Market.',
+        location_address: 'Sample Street, 00 · 46006 Valencia',
+        location_address_note: 'Fictional demo address',
+        hours_caption: 'Opening hours',
+        hours_mon: 'Monday',
+        hours_tue_fri: 'Tuesday to Friday',
+        hours_sat: 'Saturday',
+        hours_sun: 'Sunday',
+        hours_closed: 'Closed',
+        hours_closed_2: 'Closed',
+        faq_kicker: 'Questions',
+        faq_title: 'Frequently asked questions',
+        faq_q1: 'What if I am running late?',
+        faq_a1: 'We hold your chair for 10 minutes. After that, if your barber has another client, we will move you to the next free slot.',
+        faq_q2: 'Do you accept walk-ins?',
+        faq_a2: 'Yes, whenever there is an opening. Booking ahead guarantees zero wait time.',
+        faq_q3: 'How can I pay?',
+        faq_a3: 'At the shop by card, Bizum, or cash.',
+        footer_desc: 'Fictional business created for a web portfolio.',
+        footer_privacy: 'Privacy',
+        footer_cookies: 'Cookies',
+        footer_made_by: 'Site built by',
+        privacy_toast: 'Privacy notice: this demo does not collect or store personal data on any server.',
+        lang_switched_toast: 'Language switched to English',
+        hero_alt: 'Inside Corte Norte barbershop: three barbers at work under bulb lamps, with a barber pole and black capes',
+        barber_andres_alt: 'Andrés\'s hands cutting a client\'s hair with scissors and a comb; the client has a long beard and a hoop earring',
+        barber_leo_alt: 'Leo\'s hand doing a fade with clippers on the side of a client\'s head, seen in profile',
+        barber_nuria_alt: 'Nuria shaping a client\'s beard with a straight razor, her other hand holding his chin',
+        local_alt: 'Dark wooden wall with hairdressing scissors hanging at the Corte Norte shop in Ruzafa'
+      }
+    };
+
+    // Servicios bilingües
     const SERVICES = [
       {
         id: 'corte-clasico',
         category: 'corte',
-        name: 'Corte clásico',
         duration: 30,
         price: 18,
-        desc: 'Tijera y máquina con acabado natural, lavado y peinado.'
+        name: { es: 'Corte clásico', en: 'Classic haircut' },
+        desc: {
+          es: 'Tijera y máquina con acabado natural, lavado y peinado.',
+          en: 'Scissor and clipper cut with a natural finish, wash, and styling.'
+        }
       },
       {
         id: 'degradado',
         category: 'degradado',
-        name: 'Degradado / Fade',
         duration: 40,
         price: 20,
-        desc: 'Fade preciso a navaja o cero, textura superior y contorno limpio.'
+        name: { es: 'Degradado / Fade', en: 'Skin Fade / Taper' },
+        desc: {
+          es: 'Fade preciso a navaja o cero, textura superior y contorno limpio.',
+          en: 'Precision foil or zero fade, textured top, and crisp neckline finish.'
+        }
       },
       {
         id: 'corte-barba',
         category: 'barba',
-        name: 'Corte y barba',
         duration: 50,
         price: 28,
-        desc: 'Servicio completo: corte personalizado y arreglo de barba con toalla caliente.'
+        name: { es: 'Corte y barba', en: 'Cut & Beard Ritual' },
+        desc: {
+          es: 'Servicio completo: corte personalizado y arreglo de barba con toalla caliente.',
+          en: 'Full service: tailored haircut plus beard sculpting with hot towel treatment.'
+        }
       },
       {
         id: 'arreglo-barba',
         category: 'barba',
-        name: 'Arreglo de barba',
         duration: 25,
         price: 14,
-        desc: 'Rebaje, simetría, perfilado a navaja y aceite hidratante.'
+        name: { es: 'Arreglo de barba', en: 'Beard Trim & Line-up' },
+        desc: {
+          es: 'Rebaje, simetría, perfilado a navaja y aceite hidratante.',
+          en: 'Length shaping, symmetry balance, straight-razor edging, and nourishing oil.'
+        }
       },
       {
         id: 'afeitado-navaja',
         category: 'barba',
-        name: 'Afeitado a navaja',
         duration: 30,
         price: 18,
-        desc: 'Ritual tradicional con doble toalla caliente, espuma y bálsamo calmante.'
+        name: { es: 'Afeitado a navaja', en: 'Hot Towel Straight Shave' },
+        desc: {
+          es: 'Ritual tradicional con doble toalla caliente, espuma y bálsamo calmante.',
+          en: 'Traditional ritual with double hot towels, rich lather, and soothing balm.'
+        }
       },
       {
         id: 'rapado-contorno',
         category: 'corte',
-        name: 'Rapado y contorno',
         duration: 20,
         price: 12,
-        desc: 'Rapado uniforme a máquina con perfilado de patillas y nuca.'
+        name: { es: 'Rapado y contorno', en: 'Buzz Cut & Edge-up' },
+        desc: {
+          es: 'Rapado uniforme a máquina con perfilado de patillas y nuca.',
+          en: 'Even all-over clipper cut with clean temple and neck detailing.'
+        }
       }
     ];
 
+    // Barberos bilingües
     const BARBERS = [
-      { id: 'cualquiera', name: 'Cualquiera', role: 'Primer hueco libre' },
-      { id: 'andres', name: 'Andrés Mira', role: 'Clásico y navaja' },
-      { id: 'leo', name: 'Leo Cardona', role: 'Degradados' },
-      { id: 'nuria', name: 'Nuria Sanz', role: 'Barba' }
+      {
+        id: 'cualquiera',
+        name: { es: 'Cualquiera', en: 'Anyone' },
+        role: { es: 'Primer hueco libre', en: 'First available' }
+      },
+      {
+        id: 'andres',
+        name: { es: 'Andrés Mira', en: 'Andrés Mira' },
+        role: { es: 'Clásico y navaja', en: 'Classic & razor' }
+      },
+      {
+        id: 'leo',
+        name: { es: 'Leo Cardona', en: 'Leo Cardona' },
+        role: { es: 'Degradados', en: 'Skin fades' }
+      },
+      {
+        id: 'nuria',
+        name: { es: 'Nuria Sanz', en: 'Nuria Sanz' },
+        role: { es: 'Barba y estilo', en: 'Beard & styling' }
+      }
     ];
 
-    // Estado de la reserva
+    // Estado global
     const state = {
+      lang: 'es',
+      activeFilter: 'all',
       serviceId: 'corte-clasico',
       barberId: 'cualquiera',
       dayISO: null,
-      dayLabel: null,
-      slot: null
+      slot: null,
+      lastBooking: null
     };
 
     // Referencias DOM
@@ -883,31 +1415,114 @@
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3600);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    const privacyBtn = document.getElementById('privacy-btn');
+    function updatePrivacyLink() {
+      if (privacyBtn) privacyBtn.setAttribute('href', state.lang === 'en' ? 'en/privacy.html' : 'privacidad.html');
+    }
+
+    // Cambiar idioma ES / EN en toda la interfaz
+    function setLanguage(lang, notify = true) {
+      if (lang !== 'es' && lang !== 'en') return;
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.title = I18N[lang].page_title;
+
+      // Actualizar botones de idioma en barra superior y header
+      const btnEs = document.getElementById('lang-btn-es');
+      const btnEn = document.getElementById('lang-btn-en');
+      const headerLabel = document.getElementById('header-lang-label');
+
+      if (btnEs && btnEn && headerLabel) {
+        if (lang === 'es') {
+          btnEs.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase transition-all cursor-pointer bg-terracotta text-white';
+          btnEn.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase transition-all cursor-pointer text-white/75 hover:text-white';
+          headerLabel.textContent = 'EN';
+        } else {
+          btnEn.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase transition-all cursor-pointer bg-terracotta text-white';
+          btnEs.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase transition-all cursor-pointer text-white/75 hover:text-white';
+          headerLabel.textContent = 'ES';
+        }
+      }
+
+      // Traducir todos los nodos estáticos con data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+
+      // Actualizar placeholder de input nombre
+      const nombreInput = document.getElementById('nombre');
+      if (nombreInput) {
+        nombreInput.placeholder = I18N[lang].placeholder_name;
+      }
+
+      // Alt de las fotos en el idioma activo
+      document.querySelectorAll('img[data-alt-key]').forEach(img => {
+        const t = I18N[lang][img.dataset.altKey];
+        if (t) img.alt = t;
+      });
+
+      updatePrivacyLink();
+      updateCookieLanguage(lang);
+      syncLangUrl(lang);
+
+      // Re-renderizar componentes dinámicos en el idioma seleccionado
+      renderPriceList(state.activeFilter);
+      renderServiceChoices();
+      renderBarberChoices();
+      renderDays();
+      if (state.dayISO) {
+        renderSlots();
+      } else if (slotsHintEl) {
+        slotsHintEl.textContent = I18N[lang].slots_pick_day;
+      }
+      updateSummary();
+
+      const confirmEl = document.getElementById('confirm');
+      if (state.lastBooking && confirmEl && !confirmEl.hidden) {
+        renderConfirmationView(state.lastBooking);
+      }
+
+      if (notify) {
+        showToast(I18N[lang].lang_switched_toast);
+      }
+    }
+
+    function toggleLanguage() {
+      setLanguage(state.lang === 'es' ? 'en' : 'es', true);
     }
 
     // 1. Renderizar "La carta" con filtro interactivo
     function renderPriceList(filter = 'all') {
+      if (!priceListEl) return;
+      state.activeFilter = filter;
+      const lang = state.lang;
       const items = filter === 'all'
         ? SERVICES
         : SERVICES.filter(s => s.category === filter);
 
       priceListEl.innerHTML = items.map(s => `
-        <li class="bg-white rounded-xl border border-line p-6 flex flex-col justify-between hover:border-navy/40 transition-colors">
+        <li class="bg-white rounded-xl border border-line p-6 flex flex-col justify-between hover:border-navy/40 hover:shadow-sm transition-all">
           <div>
             <div class="flex items-start justify-between gap-3">
               <h3 class="font-display font-bold uppercase text-2xl text-navy leading-tight">
-                ${s.name}
+                ${s.name[lang]}
               </h3>
               <span class="px-2.5 py-1 rounded-full bg-cream border border-line text-[11px] font-semibold text-muted shrink-0">
                 ${s.duration} min
               </span>
             </div>
             <p class="text-muted text-sm leading-relaxed mt-3">
-              ${s.desc}
+              ${s.desc[lang]}
             </p>
           </div>
 
@@ -920,7 +1535,7 @@
               onclick="selectServiceAndScroll('${s.id}')"
               class="text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:text-terracotta transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <span>Elegir</span>
+              <span>${I18N[lang].service_choose}</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
@@ -939,7 +1554,10 @@
         btn.classList.remove('text-navy/80');
 
         renderPriceList(btn.dataset.cat);
-        document.getElementById('servicios').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const srvSection = document.getElementById('servicios');
+        if (srvSection) {
+          srvSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 
@@ -947,11 +1565,16 @@
       state.serviceId = serviceId;
       renderServiceChoices();
       updateSummary();
-      document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+      const bookSection = document.getElementById('reservar');
+      if (bookSection) {
+        bookSection.scrollIntoView({ behavior: 'smooth' });
+      }
     }
 
     // 2. Renderizar opciones de Servicio en el Paso 1
     function renderServiceChoices() {
+      if (!serviceChoicesEl) return;
+      const lang = state.lang;
       serviceChoicesEl.innerHTML = SERVICES.map(s => {
         const selected = s.id === state.serviceId;
         return `
@@ -967,7 +1590,7 @@
             }"
           >
             <div>
-              <span class="block font-semibold text-sm text-navy">${s.name}</span>
+              <span class="block font-semibold text-sm text-navy">${s.name[lang]}</span>
               <span class="block text-xs text-muted mt-0.5">${s.duration} min</span>
             </div>
             <span class="font-display font-extrabold text-2xl ${selected ? 'text-terracotta' : 'text-navy'}">
@@ -986,6 +1609,8 @@
 
     // 3. Renderizar opciones de Barbero en el Paso 2
     function renderBarberChoices() {
+      if (!barberChoicesEl) return;
+      const lang = state.lang;
       barberChoicesEl.innerHTML = BARBERS.map(b => {
         const selected = b.id === state.barberId;
         return `
@@ -1000,8 +1625,8 @@
                 : 'border-line bg-cream/50 hover:border-navy/40'
             }"
           >
-            <span class="block font-semibold text-sm text-navy">${b.name}</span>
-            <span class="block text-[11px] text-muted mt-0.5">${b.role}</span>
+            <span class="block font-semibold text-sm text-navy">${b.name[lang]}</span>
+            <span class="block text-[11px] text-muted mt-0.5">${b.role[lang]}</span>
           </button>
         `;
       }).join('');
@@ -1019,29 +1644,46 @@
       btn.addEventListener('click', () => {
         const barberId = btn.dataset.barber;
         setBarber(barberId);
-        document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+        const bookSection = document.getElementById('reservar');
+        if (bookSection) {
+          bookSection.scrollIntoView({ behavior: 'smooth' });
+        }
       });
     });
 
-    // 4. Generar próximos 6 días laborables (Martes a Sábado, respetando cierre Lunes y Domingo)
+    // 4. Generar próximos 6 días laborables (Martes a Sábado)
     function getUpcomingOpenDays(count = 6) {
       const days = [];
       const cursor = new Date();
-      const weekdayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-      const monthNames = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+      const weekdays = {
+        es: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+        en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+      };
+      const months = {
+        es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+        en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      };
 
       while (days.length < count) {
         cursor.setDate(cursor.getDate() + 1);
         const dow = cursor.getDay(); // 0 = Dom, 1 = Lun
         if (dow !== 0 && dow !== 1) {
-          const iso = cursor.toISOString().split('T')[0];
+          const year = cursor.getFullYear();
+          const month = String(cursor.getMonth() + 1).padStart(2, '0');
+          const day = String(cursor.getDate()).padStart(2, '0');
+          const iso = `${year}-${month}-${day}`;
+          const num = cursor.getDate();
+          const mIdx = cursor.getMonth();
           days.push({
             iso,
             dow,
-            dayName: weekdayNames[dow],
-            dayNum: cursor.getDate(),
-            monthName: monthNames[cursor.getMonth()],
-            fullLabel: `${weekdayNames[dow]} ${cursor.getDate()} ${monthNames[cursor.getMonth()]}`
+            dayNum: num,
+            dayName: { es: weekdays.es[dow], en: weekdays.en[dow] },
+            monthName: { es: months.es[mIdx], en: months.en[mIdx] },
+            fullLabel: {
+              es: `${weekdays.es[dow]} ${num} ${months.es[mIdx]}`,
+              en: `${weekdays.en[dow]}, ${months.en[mIdx]} ${num}`
+            }
           });
         }
       }
@@ -1051,6 +1693,8 @@
     const upcomingDays = getUpcomingOpenDays(6);
 
     function renderDays() {
+      if (!daysEl) return;
+      const lang = state.lang;
       daysEl.innerHTML = upcomingDays.map(d => {
         const selected = d.iso === state.dayISO;
         return `
@@ -1066,13 +1710,13 @@
             }"
           >
             <span class="block text-[11px] uppercase tracking-wider ${selected ? 'text-terracotta font-semibold' : 'text-muted'}">
-              ${d.dayName}
+              ${d.dayName[lang]}
             </span>
             <span class="block font-display font-extrabold text-2xl leading-tight mt-0.5">
               ${d.dayNum}
             </span>
             <span class="block text-[11px] ${selected ? 'text-white/80' : 'text-muted'}">
-              ${d.monthName}
+              ${d.monthName[lang]}
             </span>
           </button>
         `;
@@ -1080,17 +1724,17 @@
     }
 
     function setDay(iso) {
-      const found = upcomingDays.find(d => d.iso === iso);
       state.dayISO = iso;
-      state.dayLabel = found ? found.fullLabel : iso;
       state.slot = null;
       renderDays();
       renderSlots();
       updateSummary();
     }
 
-    // 5. Renderizar horas disponibles según día (Sábados 9:00–15:00, Mar–Vie 10:00–20:00)
+    // 5. Renderizar horas disponibles según día
     function renderSlots() {
+      if (!slotsEl || !slotsHintEl) return;
+      const lang = state.lang;
       const dayObj = upcomingDays.find(d => d.iso === state.dayISO);
       if (!dayObj) return;
 
@@ -1099,9 +1743,8 @@
         ? ['09:30', '10:30', '11:30', '12:30', '13:30', '14:15']
         : ['10:00', '11:00', '12:00', '13:00', '16:30', '17:30', '18:30', '19:15'];
 
-      // Simulación realista de disponibilidad según barbero y día
       const seed = dayObj.dayNum + state.barberId.length;
-      slotsHintEl.textContent = `Horas disponibles para el ${dayObj.fullLabel}:`;
+      slotsHintEl.textContent = `${I18N[lang].slots_available_for} ${dayObj.fullLabel[lang]}:`;
 
       slotsEl.innerHTML = baseSlots.map((time, idx) => {
         const busy = (idx + seed) % 4 === 0;
@@ -1144,24 +1787,28 @@
       updateSummary();
     }
 
-    // 6. Actualizar resumen lateral "Tu cita" en tiempo real
+    // 6. Actualizar resumen lateral "Tu cita / Your booking" en tiempo real
     function updateSummary() {
+      const summaryEl = document.getElementById('summary');
+      if (!summaryEl) return;
+      const lang = state.lang;
       const service = SERVICES.find(s => s.id === state.serviceId);
       const barber = BARBERS.find(b => b.id === state.barberId);
-      const summaryEl = document.getElementById('summary');
+      const dayObj = upcomingDays.find(d => d.iso === state.dayISO);
 
       summaryEl.querySelector('[data-k="servicio"]').textContent = service
-        ? `${service.name} (${service.duration} min)`
+        ? `${service.name[lang]} (${service.duration} min)`
         : '—';
 
       summaryEl.querySelector('[data-k="barbero"]').textContent = barber
-        ? barber.name
+        ? barber.name[lang]
         : '—';
 
-      summaryEl.querySelector('[data-k="cuando"]').textContent = state.dayLabel && state.slot
-        ? `${state.dayLabel} · ${state.slot}`
-        : state.dayLabel
-          ? `${state.dayLabel} (elige hora)`
+      const dayText = dayObj ? dayObj.fullLabel[lang] : null;
+      summaryEl.querySelector('[data-k="cuando"]').textContent = dayText && state.slot
+        ? `${dayText} · ${state.slot}`
+        : dayText
+          ? `${dayText} ${I18N[lang].summary_choose_time}`
           : '—';
 
       summaryEl.querySelector('[data-k="total"]').textContent = service
@@ -1169,57 +1816,32 @@
         : '—';
     }
 
-    // 7. Validación, envío y generación de .ics + WhatsApp
+    // 7. Validación, envío y generación de .ics bilingüe
     const bookingForm = document.getElementById('booking');
     const confirmBox = document.getElementById('confirm');
 
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    function renderConfirmationView(data) {
+      const lang = state.lang;
+      const service = SERVICES.find(s => s.id === data.serviceId);
+      const barber = BARBERS.find(b => b.id === data.barberId);
+      const dayObj = upcomingDays.find(d => d.iso === data.dayISO);
+      const dayLabel = dayObj ? dayObj.fullLabel[lang] : data.dayISO;
 
-      const nombreInput = document.getElementById('nombre');
-      const telInput = document.getElementById('telefono');
-      const errNombre = document.getElementById('err-nombre');
-      const errTel = document.getElementById('err-telefono');
-      const errGeneral = document.getElementById('err-general');
+      document.getElementById('confirm-title').textContent = `${I18N[lang].confirm_ready} ${data.nombre}!`;
 
-      let valid = true;
-      errNombre.hidden = true;
-      errTel.hidden = true;
-      errGeneral.hidden = true;
-
-      const nombre = nombreInput.value.trim();
-      const telClean = telInput.value.replace(/\s+/g, '');
-
-      if (nombre.length < 2) {
-        errNombre.hidden = false;
-        valid = false;
+      if (lang === 'es') {
+        document.getElementById('confirm-text').innerHTML = `
+          Tienes reservado <strong>${service.name.es}</strong> (${service.price} €) con <strong>${barber.name.es}</strong> el <strong>${dayLabel} a las ${data.slot}</strong> en Barbería Corte Norte (Ruzafa, Valencia).
+        `;
+      } else {
+        document.getElementById('confirm-text').innerHTML = `
+          You have booked <strong>${service.name.en}</strong> (${service.price} €) with <strong>${barber.name.en}</strong> on <strong>${dayLabel} at ${data.slot}</strong> at Corte Norte Barbershop (Ruzafa, Valencia).
+        `;
       }
 
-      if (!/^\+?[0-9]{9,15}$/.test(telClean)) {
-        errTel.hidden = false;
-        valid = false;
-      }
-
-      if (!state.dayISO || !state.slot) {
-        errGeneral.textContent = 'Selecciona un día y una hora disponible en el paso 3 antes de confirmar.';
-        errGeneral.hidden = false;
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      const service = SERVICES.find(s => s.id === state.serviceId);
-      const barber = BARBERS.find(b => b.id === state.barberId);
-
-      // Rellenar vista de confirmación
-      document.getElementById('confirm-title').textContent = `¡Todo listo, ${nombre}!`;
-      document.getElementById('confirm-text').innerHTML = `
-        Tienes reservado <strong>${service.name}</strong> (${service.price} €) con <strong>${barber.name}</strong> el <strong>${state.dayLabel} a las ${state.slot}</strong> en Barbería Corte Norte (Ruzafa, Valencia).
-      `;
-
-      // Crear archivo de calendario .ics descargable
-      const startParts = state.dayISO.split('-');
-      const timeParts = state.slot.split(':');
+      // Archivo .ics descargable
+      const startParts = data.dayISO.split('-');
+      const timeParts = data.slot.split(':');
       const dtStart = `${startParts[0]}${startParts[1]}${startParts[2]}T${timeParts[0]}${timeParts[1]}00`;
       const endDate = new Date(
         Number(startParts[0]),
@@ -1238,8 +1860,8 @@
         'BEGIN:VEVENT',
         `DTSTART:${dtStart}`,
         `DTEND:${dtEnd}`,
-        `SUMMARY:${service.name} - Barbería Corte Norte`,
-        `DESCRIPTION:Reserva con ${barber.name} (${service.price} EUR). Teléfono: ${telClean}`,
+        `SUMMARY:${service.name[lang]} - Barbería Corte Norte`,
+        `DESCRIPTION:${barber.name[lang]} (${service.price} EUR). Tel: ${data.telClean}`,
         'LOCATION:Calle de ejemplo 00, 46006 Ruzafa, Valencia',
         'END:VEVENT',
         'END:VCALENDAR'
@@ -1248,34 +1870,179 @@
       const icsBlob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
       document.getElementById('ics').href = URL.createObjectURL(icsBlob);
 
-      // Enlace de WhatsApp con resumen pre-rellenado
-      const waMsg = encodeURIComponent(
-        `Hola Corte Norte, soy ${nombre}. Confirmo mi cita de prueba: ${service.name} con ${barber.name} el ${state.dayLabel} a las ${state.slot}.`
-      );
-      document.getElementById('wa').href = `https://wa.me/34600000000?text=${waMsg}`;
+    }
 
-      // Alternar vistas
-      bookingForm.hidden = true;
-      confirmBox.hidden = false;
-      confirmBox.focus();
-    });
+    if (bookingForm && confirmBox) {
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const lang = state.lang;
 
-    // Botón "Hacer otra reserva"
-    document.getElementById('nueva').addEventListener('click', () => {
-      confirmBox.hidden = true;
-      bookingForm.hidden = false;
-      state.slot = null;
-      renderSlots();
-      updateSummary();
-      document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
-    });
+        const nombreInput = document.getElementById('nombre');
+        const telInput = document.getElementById('telefono');
+        const errNombre = document.getElementById('err-nombre');
+        const errTel = document.getElementById('err-telefono');
+        const errGeneral = document.getElementById('err-general');
 
-    // Inicialización al cargar
-    renderPriceList('all');
-    renderServiceChoices();
-    renderBarberChoices();
-    renderDays();
-    setDay(upcomingDays[0].iso); // Preselecciona el primer día laborable disponible
+        let valid = true;
+        errNombre.hidden = true;
+        errTel.hidden = true;
+        errGeneral.hidden = true;
+
+        const nombre = nombreInput.value.trim();
+        const telClean = telInput.value.replace(/\s+/g, '');
+
+        if (!/^\p{L}(?:[\p{L}\p{M}]|['’ -](?=\p{L}))+$/u.test(nombre)) {
+          errNombre.hidden = false;
+          valid = false;
+        }
+
+        if (!/^\+?[0-9]{9,15}$/.test(telClean)) {
+          errTel.hidden = false;
+          valid = false;
+        }
+
+        if (!state.dayISO || !state.slot) {
+          errGeneral.textContent = I18N[lang].err_slot_required;
+          errGeneral.hidden = false;
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        state.lastBooking = {
+          nombre,
+          telClean,
+          serviceId: state.serviceId,
+          barberId: state.barberId,
+          dayISO: state.dayISO,
+          slot: state.slot
+        };
+
+        renderConfirmationView(state.lastBooking);
+
+        bookingForm.hidden = true;
+        confirmBox.hidden = false;
+        confirmBox.focus();
+      });
+
+      // Botón "Hacer otra reserva / Make another booking"
+      const nuevaBtn = document.getElementById('nueva');
+      if (nuevaBtn) {
+        nuevaBtn.addEventListener('click', () => {
+          confirmBox.hidden = true;
+          bookingForm.hidden = false;
+          state.slot = null;
+          renderSlots();
+          updateSummary();
+          document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+    }
+
+    // 8. Animación progresiva vinculada al scroll (Barra superior + Línea de "El Ritual")
+    const scrollProgressBar = document.getElementById('scroll-progress-bar');
+    const ritualSection = document.getElementById('ritual');
+    const ritualLineH = document.getElementById('ritual-line-horizontal');
+    const ritualLineV = document.getElementById('ritual-line-vertical');
+    const ritualNodes = document.querySelectorAll('[data-ritual-step]');
+
+    let scrollTicking = false;
+
+    function updateScrollEffects() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+      // Barra superior global bajo el header
+      if (scrollProgressBar && docHeight > 0) {
+        const globalPct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        scrollProgressBar.style.width = `${globalPct}%`;
+      }
+
+      // Progreso dentro de la sección "El ritual de la casa"
+      if (ritualSection) {
+        const rect = ritualSection.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const startTrigger = vh * 0.85;
+        const endTrigger = vh * 0.25;
+        const rawProgress = (startTrigger - rect.top) / (startTrigger - endTrigger);
+        const progress = Math.min(1, Math.max(0, rawProgress));
+        const pct = Math.round(progress * 100);
+
+        if (ritualLineH) ritualLineH.style.width = `${pct}%`;
+        if (ritualLineV) ritualLineV.style.height = `${pct}%`;
+
+        ritualNodes.forEach((node, idx) => {
+          const threshold = idx === 0 ? 0.05 : idx === 1 ? 0.45 : 0.82;
+          if (progress >= threshold) {
+            node.classList.add('is-active');
+          } else {
+            node.classList.remove('is-active');
+          }
+        });
+      }
+
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateScrollEffects);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateScrollEffects, { passive: true });
+
+    // Idioma desde la URL: ?lang=en, #en o la ruta /en/ (redirigida)
+    function updateCookieLanguage(lang) {
+      if (window.CookieConsent && window.CookieConsent.setLanguage) window.CookieConsent.setLanguage(lang);
+    }
+    function syncLangUrl(lang) {
+      try {
+        const url = new URL(location.href);
+        if (lang === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+        if (url.hash === '#en' || url.hash === '#es') url.hash = '';
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+    function initialLanguage() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'es') return q;
+      if (location.hash === '#en') return 'en';
+      if (/\/en\/?$/.test(location.pathname)) return 'en';
+      return 'es';
+    }
+
+    // Inicialización inmediata
+    setLanguage(initialLanguage(), false);
+    if (upcomingDays.length > 0) {
+      setDay(upcomingDays[0].iso);
+    }
+    updateScrollEffects();
   </script>
+
+  <!-- Filtros de escritura: nombre solo letras, teléfono solo dígitos -->
+  <script>
+    (function () {
+      const nombre = document.getElementById('nombre');
+      const tel = document.getElementById('telefono');
+      if (nombre) {
+        nombre.addEventListener('input', () => {
+          const c = nombre.value.replace(/[^\p{L}\p{M} '’-]/gu, '').replace(/\s{2,}/g, ' ');
+          if (c !== nombre.value) nombre.value = c;
+        });
+      }
+      if (tel) {
+        tel.addEventListener('input', () => {
+          let v = tel.value.replace(/[^\d+ ]/g, '');
+          v = v.charAt(0) === '+' ? '+' + v.slice(1).replace(/\+/g, '') : v.replace(/\+/g, '');
+          if (v !== tel.value) tel.value = v;
+        });
+      }
+      const prefs = document.getElementById('cookie-prefs-btn');
+      if (prefs) prefs.addEventListener('click', () => { if (window.CookieConsent) window.CookieConsent.open(); });
+    })();
+  </script>
+  <script src="cookies.js" defer data-key="demo-barberia" data-owner="Barbería Corte Norte" data-policy="cookies.html" data-policy-en="en/cookies.html" data-accent="#D94E1F"></script>
 </body>
 </html>
